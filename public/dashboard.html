@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+
+<body>
+
+    <!-- sidebar -->
+
+    <div class="sidebar">
+        <ul>
+
+            <li class="profile">
+
+                <div class="imgbox">
+                    <img src="../assets/images/default-user.png" id="userPhoto" alt="profile">
+                </div>
+
+                <h3 id="sidebarUserName">User</h3>
+
+            </li>
+
+            <li>
+                <a href="#" data-page="overview" class="menu-link active">
+                    <i class="fa-solid fa-border-all"></i>
+                    <p>Overview</p>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" data-page="rewardsoverview" class="menu-link">
+                    <i class="fa-solid fa-award"></i>
+                    <p>Rewards Overview</p>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" data-page="rewardhistory" class="menu-link">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <p>Reward History</p>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" data-page="binrequest" class="menu-link">
+                    <i class="fa-solid fa-trash-arrow-up"></i>
+                    <p>Bin Request</p>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" data-page="pickupschedule" class="menu-link">
+                    <i class="fa-solid fa-calendar"></i>
+                    <p>Pickup Schedule</p>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" data-page="pickuphistory" class="menu-link">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                    <p>Pickup History</p>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" data-page="vouchers" class="menu-link">
+                    <i class="fa-solid fa-ticket-simple"></i>
+                    <p>Vouchers History</p>
+                </a>
+            </li>
+
+           <li class="logout">
+    <hr>
+    <a href="#" id="logoutBtn">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        <p>Log out</p>
+    </a>
+</li>
+
+        </ul>
+    </div>
+
+
+    <!-- user overview section -->
+    <section id="overview" class="page-section overview active-page">
+
+        <div class="container py-5">
+
+
+            <div class="mb-5">
+                <h2 class="fw-bold">
+                    Welcome Back, <span id="userName">User</span>
+                </h2>
+
+                <p class="text-muted">
+                    Here's a quick overview of your recycling journey.
+                </p>
+            </div>
+
+
+            <div class="row g-4 mb-5">
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card overview-card h-100">
+                        <div class="card-body">
+
+                            <div class="overview-icon reward">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+
+                            <h3 id="rewardPoints">0</h3>
+
+                            <h6>Reward Points</h6>
+
+                            <small>+20 This Week</small>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card overview-card h-100">
+                        <div class="card-body">
+
+                            <div class="overview-icon request">
+                                <i class="fa-solid fa-box"></i>
+                            </div>
+
+                            <h3 id="totalRequests">0</h3>
+
+                            <h6>Total Requests</h6>
+
+                            <small>Completed & Pending</small>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card overview-card h-100">
+                        <div class="card-body">
+
+                            <div class="overview-icon pickup">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+
+                            <h3 id="completedPickups">0</h3>
+
+                            <h6>Completed Pickups</h6>
+
+                            <small>Successfully Collected</small>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card overview-card h-100">
+                        <div class="card-body">
+
+                            <div class="overview-icon voucher">
+                                <i class="fa-solid fa-ticket"></i>
+                            </div>
+
+                            <h3 id="activeVouchers">0</h3>
+
+                            <h6>Active Vouchers</h6>
+
+                            <small>Ready to Redeem</small>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+            <div class="row g-4">
+
+
+
+                <div class="col-lg-7">
+
+                    <div class="card overview-card ">
+
+                        <div class="card-body">
+
+
+                            <h3 id="pickupDate">No Pickup</h3>
+
+                            <p class="mb-2">
+                                <i class="fa-regular fa-clock me-2"></i>
+                                <span id="pickupTime">-</span>
+                            </p>
+
+                            <p class="mb-4">
+                                <i class="fa-solid fa-location-dot me-2"></i>
+                                <span id="pickupAddress">-</span>
+                            </p>
+
+                            <span class="status-badge" id="pickupStatus">
+                                -
+                            </span>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="col-lg-5">
+
+                    <div class="card overview-card h-100">
+
+                        <div class="card-body">
+
+                            <h4 class="fw-bold mb-4">
+                                <i class="fa-solid fa-lightbulb text-warning me-2"></i>
+                                Did You Know?
+                            </h4>
+
+                            <div class="impact-item">
+
+                                <div>
+                                    <span class="papertext">
+
+                                        Paper
+                                    </span>
+                                    <p class="mb-0 text-muted">
+                                        Recycling 1 ton of paper saves approximately <strong>17 trees</strong>.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div class="impact-item">
+
+                                <div>
+                                    <span class="plastictext">
+
+                                        Plastic
+                                    </span>
+                                    <p class="mb-0 text-muted">
+                                        Plastic can take up to <strong>450 years</strong> to decompose if not recycled.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div class="impact-item border-0">
+
+                                <div>
+                                    <span class="metaltext">
+
+                                        Metal
+                                    </span>
+                                    <p class="mb-0 text-muted">
+                                        Recycling aluminum saves up to <strong>95% of the energy</strong> required to
+                                        produce new aluminum.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+    </section>
+
+
+    <!-- reward overview -->
+
+    <section id="rewardsoverview" class="page-section rewardsoverview">
+
+        <div class="container">
+
+            <div class="reward-banner text-center mb-5">
+
+                <h2>🎁 Reward Overview</h2>
+
+                <p class="text-muted">
+
+                    Recycle more, earn more points, and redeem them for amazing vouchers
+                    from your favorite brands.
+                </p>
+
+            </div>
+
+
+            <h4 class="section-title">How It Works</h4>
+
+            <div class="row g-4 mb-5">
+
+                <div class="col-md-3">
+
+                    <div class="step-card">
+
+                        <div class="step-icon">
+                            ♻️
+                        </div>
+
+                        <h5>Recycle</h5>
+
+                        <p>Schedule a pickup and recycle your waste.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="step-card">
+
+                        <div class="step-icon">
+                            ⭐
+                        </div>
+
+                        <h5>Earn Points</h5>
+
+                        <p>Receive points based on the recycled material.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="step-card">
+
+                        <div class="step-icon">
+                            🎟️
+                        </div>
+
+                        <h5>Redeem</h5>
+
+                        <p>Exchange your points for discount vouchers.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="step-card">
+
+                        <div class="step-icon">
+                            🎉
+                        </div>
+
+                        <h5>Enjoy</h5>
+
+                        <p>Save money while helping the environment.</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <h4 class="section-title">Earn Points</h4>
+
+            <div class="row g-4 mb-5">
+
+                <div class="col-md-4">
+
+                    <div class="points-card paper">
+
+                        <h5> Paper</h5>
+
+                        <h2>10</h2>
+
+                        <span>Points / kg</span>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="points-card plastic">
+
+                        <h5> Plastic</h5>
+
+                        <h2>15</h2>
+
+                        <span>Points / kg</span>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="points-card metal">
+
+                        <h5> Metal</h5>
+
+                        <h2>20</h2>
+
+                        <span>Points / kg</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <h4 class="section-title">Available Vouchers</h4>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="voucher-card">
+
+                        <div class="brand-header">
+                            <img src="../assets/logos/breadfast logo.png" class="voucher-logo" alt="Breadfast">
+                            <h5>Breadfast</h5>
+                        </div>
+
+                        <p>10% OFF - <strong>75 pts</strong></p>
+                        <p>15% OFF - <strong>115 pts</strong></p>
+
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="voucher-card">
+
+                        <div class="brand-header">
+                            <img src="../assets/logos/Talabat_logo.svg.webp" class="voucher-logo" alt="Talabat">
+                            <h5>Talabat</h5>
+                        </div>
+
+                        <p>10% OFF - <strong>50 pts</strong></p>
+                        <p>20% OFF - <strong>100 pts</strong></p>
+
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="voucher-card">
+
+                        <div class="brand-header">
+                            <img src="../assets/logos/amazon-logo-amazon-.webp" class="voucher-logo" alt="Amazon">
+                            <h5>Amazon</h5>
+                        </div>
+
+                        <p>EGP 50 Voucher - <strong>125 pts</strong></p>
+                        <p>EGP 100 Voucher - <strong>250 pts</strong></p>
+
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="voucher-card">
+
+                        <div class="brand-header">
+                            <img src="../assets/logos/logo_LCWaikiki.png" class="voucher-logo" alt="LC Waikiki">
+                            <h5>LC Waikiki</h5>
+                        </div>
+
+                        <p>EGP 300 Shopping Voucher</p>
+
+                        <strong>750 pts</strong>
+
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="voucher-card">
+
+                        <div class="brand-header">
+                            <img src="../assets/logos/game2egypt logo.png" class="voucher-logo" alt="Games2Egypt">
+                            <h5>Games2Egypt</h5>
+                        </div>
+
+                        <p>EGP 350 Shopping Voucher</p>
+
+                        <strong>875 pts</strong>
+
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="voucher-card">
+
+                        <div class="brand-header">
+                            <img src="../assets/logos/dar elshorok logo.png" class="voucher-logo" alt="Dar El Shorouk">
+                            <h5>Dar El Shorouk</h5>
+                        </div>
+
+                        <p>EGP 50 Book Voucher</p>
+
+                        <strong>125 pts</strong>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="tips-card mt-5">
+
+                <h5>📌 Reward Rules</h5>
+
+                <ul>
+
+                    <li>⭐ <strong>Points are awarded</strong> only after your pickup request has been successfully
+                        completed.</li>
+
+                    <li>♻️ <strong>Points earned</strong> depend on both the type and the weight of the recyclable
+                        materials you recycle.</li>
+
+                    <li>🎁 <strong>Points can be redeemed</strong> for available vouchers once you have enough points.
+                    </li>
+
+                    <li>⏳ <strong>Unused points</strong> remain in your account and can be redeemed at any time.</li>
+
+                </ul>
+
+            </div>
+        </div>
+
+        </div>
+
+
+
+
+
+    </section>
+
+
+    <!-- reward history -->
+
+
+    <section id="rewardhistory" class="page-section  rewardhistory">
+
+        <div class="container py-5">
+
+            <div class="mb-5">
+                <h2 class="fw-bold">Reward History</h2>
+                <p class="text-muted">
+                    Track your recycling activities and earned rewards.
+                </p>
+            </div>
+
+
+            <div class="row g-4 mb-5">
+
+                <div class="col-md-4">
+                    <div class="card info-card h-100">
+                        <div class="card-body">
+
+                            <div class="icon">
+                                <i class="fa-solid fa-coins"></i>
+                            </div>
+
+                            <h5>Total Points Earned</h5>
+
+                            <h2 class="fw-bold mt-2" id="totalPoints">
+                                0
+                            </h2>
+
+                            <p>
+                                Points earned from completed recycling pickups.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card info-card h-100">
+                        <div class="card-body">
+
+                            <div class="icon">
+                                <i class="fa-solid fa-recycle"></i>
+                            </div>
+
+                            <h5>Total Recycling</h5>
+
+                            <h2 class="fw-bold mt-2" id="totalWeight">
+                                0 kg
+                            </h2>
+
+                            <p>
+                                Total recyclable materials collected.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card info-card h-100">
+                        <div class="card-body">
+
+                            <div class="icon">
+                                <i class="fa-solid fa-ticket"></i>
+                            </div>
+
+                            <h5>Redeemed Vouchers</h5>
+
+                            <h2 class="fw-bold mt-2" id="redeemedVouchers">
+                                0
+                            </h2>
+
+                            <p>
+                                Vouchers successfully redeemed.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+            <table class="table align-middle history-table mb-0">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+                        <th>Weight</th>
+                        <th>Points</th>
+                        <th>Voucher</th>
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="rewardHistoryBody">
+
+                </tbody>
+
+            </table>
+            </div>
+
+
+
+        </div>
+
+        </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!--bin reqest section  -->
+
+    <section class="binrequest page-section" id="binrequest">
+
+        <form id="binRequestForm">
+
+            <div class="container">
+
+                <div class="row g-4">
+
+
+                    <div class="col-lg-7">
+
+
+
+                        <div class="card request-card mb-4">
+
+                            <div class="card-body p-4">
+
+                                <h2 class="fw-bold">
+                                    Request Recycling Bin
+                                </h2>
+
+                                <p class="text-muted mb-4">
+                                    Choose where you'd like your recycling bins delivered.
+                                </p>
+
+                                <label class="form-label fw-semibold">
+                                    <i class="fa-solid fa-location-dot me-2"></i>
+                                    Delivery Address
+                                </label>
+
+                                <select class="form-select mb-4" id="binAddress">
+                                    <option selected disabled>Select Address</option>
+
+                                </select>
+
+                                <div class="mb-4">
+
+                                    <label class="form-label fw-semibold">
+                                        <i class="fa-solid fa-cubes me-2"></i>
+                                        Quantity
+                                    </label>
+
+                                    <div class="quantity-box">
+
+                                        <button type="button" class="qty-btn" id="minusBtn">
+                                            <i class="fa-solid fa-minus"></i>
+                                        </button>
+
+                                        <input type="text" id="quantity" value="1" readonly aria-label="Quantity">
+
+                                        <button type="button" class="qty-btn" id="plusBtn">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <button type="submit" class="btn requestBtn w-100" id="requestBtn">
+                                    Purchase bin ($3000)
+                                </button>
+
+                            </div>
+
+                        </div>
+        </form>
+
+
+        <div class="row g-3">
+
+
+
+            <div class="col-md-6">
+
+                <div class="card info-card">
+
+                    <div class="card-body">
+
+                        <div class="icon">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+
+                        <h5>Fast Delivery</h5>
+
+                        <p>
+                            Your recycling bins will be delivered within
+                            <strong>1–2 business days.</strong>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="col-md-6">
+
+                <div class="card info-card">
+
+                    <div class="card-body">
+
+                        <div class="icon">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+
+                        <h5>Eco Tip</h5>
+
+                        <p>
+                            Separate paper, plastic and metal before recycling.
+
+                            Small actions today create a cleaner and greener tomorrow.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        </div>
+
+
+
+        <div class="col-lg-5">
+
+            <div class="card bins-card">
+
+                <div class="card-body">
+
+                    <h4 class="fw-bold mb-4">
+                        ♻️ Included Bins
+                    </h4>
+
+                    <!-- Bins -->
+                    <div class="bin-item">
+                        <div class="bin-icon paper">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+
+                        <span>Paper Bin</span>
+                    </div>
+
+                    <div class="bin-item">
+                        <div class="bin-icon plastic">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+
+                        <span>Plastic Bin</span>
+                    </div>
+
+                    <div class="bin-item">
+                        <div class="bin-icon metal">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+
+                        <span>Metal Bin</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="summary-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>One shipment for all bins</span>
+                    </div>
+
+                    <div class="summary-item">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <span>Delivery within <strong>1–2 business days</strong></span>
+                    </div>
+
+                    <div class="summary-item">
+                        <i class="fa-solid fa-tag"></i>
+                        <span>Price: <strong>$3000 per bin</strong></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        </div>
+
+    </section>
+
+
+
+
+    <!-- pickup schdule section -->
+
+   <section class="pickupschedule page-section" id="pickupschedule">
+
+    <form action="">
+
+        <div class="container py-5">
+
+            <div class="row justify-content-center">
+
+                <!-- Left Side -->
+                <div class="col-lg-8">
+
+                    <div class="card shadow-sm border-0 rounded-4">
+
+                        <div class="card-body p-4">
+
+                            <h2 class="fw-bold mb-2">Schedule Pickup</h2>
+
+                            <p class="text-muted mb-4">
+                                Choose your preferred pickup details.
+                            </p>
+
+                            <div class="mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    <i class="fa-solid fa-map-pin"></i>
+                                    Address
+                                </label>
+
+                                <select class="form-select" id="pickupAddressSelect">
+                                    <option selected disabled>Select your address</option>
+                                </select>
+
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        <i class="fa-solid fa-calendar"></i>
+                                        Pickup Date
+                                    </label>
+
+                                    <input type="date" class="form-control" aria-label="Date">
+
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        <i class="fa-solid fa-clock"></i>
+                                        Time Slot
+                                    </label>
+
+                                   <select class="form-select" id="time_slot">
+    <option selected disabled value="">Select Time</option>
+    <option value="09:00-12:00">09:00 - 12:00</option>
+    <option value="12:00-15:00">12:00 - 15:00</option>
+    <option value="15:00-18:00">15:00 - 18:00</option>
+</select>
+
+                                </div>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                    Estimated Weight (kg)
+                                </label>
+
+                                <input type="number" step="0.1" class="form-control"
+                                    placeholder="Enter estimated weight" aria-label="Enter estimated weight">
+
+                            </div>
+
+                            <div class="mb-4">
+
+                                <label class="form-label fw-semibold">
+                                    <i class="fa-regular fa-comment-dots"></i>
+                                    Notes (Optional)
+                                </label>
+
+                                <textarea rows="4" class="form-control"
+                                    placeholder="Any additional instructions..."></textarea>
+
+                            </div>
+
+                            <div class="pickup-fee mb-4">
+
+                                <i class="fa-solid fa-circle-info"></i>
+
+                                <span>
+                                    A pickup service fee of <strong>EGP 10</strong> will be charged for each scheduled pickup.
+                                </span>
+
+                            </div>
+
+                            <button type="submit" class="btn pickupbtn w-100 py-2">
+
+                                <i class="fa-regular fa-circle-check"></i>
+
+                                Confirm Pickup
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Right Side -->
+                <div class="col-lg-4">
+
+                    <div class="row g-3">
+
+                        <div class="col-12">
+
+                            <div class="card reward-info-card">
+
+                                <div class="card-body">
+
+                                    <div class="reward-icon">
+                                        <i class="fa-solid fa-bottle-water"></i>
+                                    </div>
+
+                                    <h6>Plastic Rewards</h6>
+
+                                    <p>
+                                        Earn <strong>15 Reward Points</strong> for every
+                                        <strong>1 kg</strong> of plastic recycled.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <div class="card reward-info-card">
+
+                                <div class="card-body">
+
+                                    <div class="reward-icon">
+                                        <i class="fa-solid fa-cubes"></i>
+                                    </div>
+
+                                    <h6>Metal Rewards</h6>
+
+                                    <p>
+                                        Earn <strong>20 Reward Points</strong> for every
+                                        <strong>1 kg</strong> of metal recycled.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <div class="card reward-info-card">
+
+                                <div class="card-body">
+
+                                    <div class="reward-icon">
+                                        <i class="fa-solid fa-newspaper"></i>
+                                    </div>
+
+                                    <h6>Paper Rewards</h6>
+
+                                    <p>
+                                        Earn <strong>10 Reward Points</strong> for every
+                                        <strong>1 kg</strong> of paper recycled.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+
+    </section>
+
+
+    <!-- pickup history section -->
+
+
+
+    <section class="pickuphistory page-section" id="pickuphistory">
+
+        <div class="container">
+
+            <div class="page-header">
+
+                <h2>Pickup History</h2>
+
+                <p>
+                    Track all your pickup requests and their current status.
+                </p>
+
+            </div>
+
+
+
+            <!-- Statistics Cards -->
+
+            <div class="row g-4 mb-5" id="pickupStats">
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="history-card total-card">
+
+                        <i class="fa-solid fa-box"></i>
+
+                        <div class="history-content">
+
+                            <h3>0</h3>
+
+                            <span>
+                                Total Requests
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="history-card completed-card">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <div class="history-content">
+
+                            <h3>0</h3>
+
+                            <span>
+                                Completed
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="history-card pending-card">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                        <div class="history-content">
+
+                            <h3>0</h3>
+
+                            <span>
+                                Pending
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="history-card cancelled-card">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                        <div class="history-content">
+
+                            <h3>0</h3>
+
+                            <span>
+                                Cancelled
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="table-wrapper">
+
+
+                <table class="table align-middle history-table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+
+                            <th>
+                                Weight
+                            </th>
+
+
+                            <th>
+                                Address
+                            </th>
+
+
+                            <th>
+                                Driver Name
+                            </th>
+
+
+                            <th>
+                                Status
+                            </th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+                    <tbody id="pickupTableBody">
+
+
+
+
+                        <tr>
+
+                            <td colspan="5" class="text-center">
+
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- vouchers section -->
+
+    <section class="vouchers page-section" id="vouchers">
+
+        <div class="container py-5">
+
+
+            <div class="text-center mb-5">
+
+                <h2 class="fw-bold">
+                    🎁 My Vouchers
+                </h2>
+
+                <p class="text-muted">
+                    View your redeemed vouchers and their details.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4" id="vouchersContainer">
+
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- bin request confirmation message  -->
+
+    <div class="modal fade" id="binSuccessModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0 rounded-4">
+
+            <div class="modal-body text-center p-5">
+
+                <div class="mb-4">
+
+                    <i class="fa-solid fa-box-open"
+                        style="font-size:70px;color:#09710D;"></i>
+
+                </div>
+
+                <h3 class="fw-bold mb-3">
+                    Bin Request Submitted!
+                </h3>
+
+                <p class="text-muted mb-4">
+                    Your bin request has been received successfully.
+                    We'll process it and update you soon.
+                </p>
+
+                <button class="btn pickupbtn px-5"
+                    data-bs-dismiss="modal">
+                   Ok
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+ <!-- pickup request confirmation message  -->
+
+ <div class="modal fade" id="pickupSuccessModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0 rounded-4">
+
+            <div class="modal-body text-center p-5">
+
+                <div class="mb-4">
+
+                    <i class="fa-solid fa-circle-check text-success"
+                        style="font-size:70px;"></i>
+
+                </div>
+
+                <h3 class="fw-bold mb-3">
+                    Pickup Scheduled Successfully!
+                </h3>
+
+                <p class="text-muted mb-4">
+                    Your pickup request has been submitted successfully.
+                    We'll notify you once it's accepted.
+                </p>
+
+                <button class="btn pickupbtn px-5"
+                    data-bs-dismiss="modal">
+                   Ok
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../components/dashboard.js"></script>
+    <script src="../assets/js/auth-ui.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bin2Earn | Vouchers Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="../tailwind.config.js"></script>
+<link rel="stylesheet" href="../assets/css/design-system.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body class="flex h-screen overflow-hidden bg-gray-50 text-gray-900">
+    <div id="sidebar-container" class="w-72 flex-shrink-0 h-full bg-brand-dark"></div>
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <main class="flex-1 overflow-y-auto p-8">
+            <div class="max-w-7xl mx-auto w-full animate-fade-in-up">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-4xl font-extrabold text-gray-900">Vouchers Management</h2>
+<p class="text-gray-500">Configure and monitor eco-reward vouchers for the community.</p>
+</div>
+<button class="btn btn-primary" onclick="openVoucherModal()">
+<span class="material-symbols-outlined">add_circle</span>
+                    Create New Voucher
+                </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<a href="VouchersManagement.html" class="kpi-card flex flex-col gap-3 no-underline">
+<div class="w-12 h-12 rounded-full bg-brand-dark/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-brand-dark">local_activity</span>
+</div>
+<div>
+<p class="text-sm font-bold text-gray-500 uppercase tracking-wider">Total Issued</p>
+<h3 class="text-4xl font-extrabold text-gray-900 mt-1">12,842</h3>
+</div>
+<div class="flex items-center gap-1 text-success font-bold text-sm">
+<span class="material-symbols-outlined">trending_up</span>
+<span>+12.5%</span>
+</div>
+</a>
+<a href="VouchersManagement.html" class="kpi-card flex flex-col gap-3 no-underline">
+    <div class="w-12 h-12 rounded-full bg-warning/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-warning">bolt</span>
+</div>
+<div>
+<p class="text-sm font-bold text-gray-500 uppercase tracking-wider">Active</p>
+<h3 class="text-4xl font-extrabold text-gray-900 mt-1">3,421</h3>
+</div>
+<div class="flex items-center gap-1 text-gray-500 font-bold text-sm">
+<span>26.6% of total</span>
+</div>
+</a>
+<a href="VouchersManagement.html" class="kpi-card flex flex-col gap-3 no-underline">
+    <div class="w-12 h-12 rounded-full bg-success/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-success">check_circle</span>
+</div>
+<div>
+<p class="text-sm font-bold text-gray-500 uppercase tracking-wider">Redeemed</p>
+<h3 class="text-4xl font-extrabold text-gray-900 mt-1">8,904</h3>
+</div>
+<div class="flex items-center gap-1 text-success font-bold text-sm">
+<span class="material-symbols-outlined">trending_up</span>
+<span>+8.4%</span>
+</div>
+</a>
+<a href="VouchersManagement.html" class="kpi-card flex flex-col gap-3 no-underline">
+<div class="w-12 h-12 rounded-full bg-brand-dark/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-brand-dark">savings</span>
+</div>
+<div>
+<p class="text-sm font-bold text-gray-500 uppercase tracking-wider">Total Value Distributed</p>
+<h3 class="text-4xl font-extrabold text-gray-900 mt-1">450,250<span class="text-base font-normal ml-1">EGP</span></h3>
+</div>
+<div class="flex items-center gap-1 text-gray-500 font-bold text-sm">
+<span>Average: 50 EGP/vc</span>
+</div>
+</a>
+</div>
+<div class="card overflow-hidden">
+<div class="p-6 border-b border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
+<button class="px-4 py-2 rounded-full bg-brand-dark text-white text-sm font-bold" onclick="setFilter('all', this)">All Vouchers</button>
+<button class="px-4 py-2 rounded-full bg-gray-100 text-gray-500 hover:bg-brand-dark/10 text-sm font-bold transition-colors" onclick="setFilter('Active', this)">Active</button>
+<button class="px-4 py-2 rounded-full bg-gray-100 text-gray-500 hover:bg-brand-dark/10 text-sm font-bold transition-colors" onclick="setFilter('Expired', this)">Expired</button>
+<button class="px-4 py-2 rounded-full bg-gray-100 text-gray-500 hover:bg-brand-dark/10 text-sm font-bold transition-colors" onclick="setFilter('Redeemed', this)">Redeemed</button>
+</div>
+<div class="flex items-center gap-3"></div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-gray-50 border-b border-gray-200">
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Voucher ID</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Code</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Value/Type</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Assigned User</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Expiry Date</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4"></th>
+</tr>
+</thead>
+        <tbody id="vouchers-table-body" class="divide-y divide-gray-200">
+        <tr><td colspan="7" class="px-6 py-8 text-center text-gray-500"><span class="material-symbols-outlined animate-spin text-brand-light mb-2 inline-block">progress_activity</span><p class="mt-2">Loading vouchers...</p></td></tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between bg-gray-50">
+<p class="text-sm text-gray-500" id="voucher-pagination-info">Loading...</p>
+<div class="flex items-center gap-2" id="voucher-pagination"></div>
+</div>
+</div>
+            </div>
+        </main>
+    </div>
+
+<div class="modal-overlay hidden" id="voucherModal">
+  <div class="modal-content max-w-2xl max-h-[90vh] flex flex-col">
+    <div class="p-6 border-b border-gray-200 flex items-center justify-between bg-brand-dark text-white">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
+          <span class="material-symbols-outlined">card_giftcard</span>
+        </div>
+        <h2 class="font-headline-md text-xl font-bold tracking-tight" id="voucher-modal-title">Create New Voucher</h2>
+      </div>
+      <button class="hover:bg-white/10 p-2 rounded-full transition-colors" onclick="closeVoucherModal()">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-6 space-y-6">
+      <div class="grid grid-cols-2 gap-6">
+        <div class="col-span-2 md:col-span-1">
+          <label class="block text-xs font-extrabold text-gray-500 uppercase tracking-widest mb-2">Voucher Code</label>
+          <input class="input" placeholder="e.g. ECO20" type="text" id="voucher-code" aria-label="e.g. ECO20">
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <label class="block text-xs font-extrabold text-gray-500 uppercase tracking-widest mb-2">Type</label>
+          <select class="input" id="voucher-type">
+            <option value="fixed">Flat Discount (EGP)</option>
+            <option value="percent">Percentage (%)</option>
+          </select>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <label class="block text-xs font-extrabold text-gray-500 uppercase tracking-widest mb-2">Value</label>
+          <input class="input" placeholder="0" type="number" id="voucher-value" min="0" step="0.01" aria-label="0">
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <label class="block text-xs font-extrabold text-gray-500 uppercase tracking-widest mb-2">Expiry Date</label>
+          <input class="input" type="date" id="voucher-expiry" aria-label="Voucher expiry">
+        </div>
+        <div class="col-span-2">
+          <label class="block text-xs font-extrabold text-gray-500 uppercase tracking-widest mb-2">Assign to User (ID)</label>
+          <input class="input" placeholder="User ID number" type="number" id="voucher-user-id" min="1" aria-label="User ID number">
+        </div>
+      </div>
+      <div class="flex items-center gap-3 p-4 bg-brand-dark/5 rounded-lg border border-brand-dark/10">
+        <span class="material-symbols-outlined text-brand-dark">info</span>
+        <p class="text-xs text-gray-700 leading-relaxed">Vouchers with percentage type apply a discount rate. Fixed type deducts the specified amount.</p>
+      </div>
+      <p id="voucher-msg" class="text-xs"></p>
+    </div>
+    <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-end gap-3 bg-gray-50">
+      <button class="btn btn-ghost" onclick="closeVoucherModal()">Cancel</button>
+      <button class="btn btn-primary" id="voucher-save-btn">Create Voucher</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/vouchers.js"></script>
+</body></html>

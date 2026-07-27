@@ -1,0 +1,56 @@
+<!--
+  This file is fetched and injected by js/navbar.js, which computes a
+  {{pfx}} prefix based on the current page's folder depth (root, /admin/,
+  /public/, /profile/) and substitutes it into every {{pfx}}-prefixed
+  href/src below before inserting this markup into the page. Do not
+  hardcode root-relative paths here directly, or the navbar will break
+  whenever it's loaded from a nested folder.
+-->
+<nav class="navbar navbar-expand-lg navbar-green fixed-top" id="mainNavbar">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fs-3 me-5" href="{{pfx}}index.html">
+      <img src="{{pfx}}assets/images/logo2.png" alt="Bin2Earn" style="height:36px;width:auto;vertical-align:middle;">
+      Bin2Earn
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto gap-lg-3" id="navLoggedOut">
+        <li class="nav-item"><a class="nav-link" href="{{pfx}}index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{pfx}}index.html#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{pfx}}public/vouchers.html">Vouchers</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{pfx}}about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{pfx}}contact.html">Contact</a></li>
+      </ul>
+      <ul class="navbar-nav mx-auto gap-lg-3 d-none" id="navLoggedIn">
+        <li class="nav-item"><a class="nav-link" href="{{pfx}}index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{pfx}}public/dashboard.html">Schedule Pickup</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{pfx}}public/dashboard.html">Track Request</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{pfx}}public/vouchers.html">Vouchers</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{pfx}}about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{pfx}}contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3" id="actionsLoggedOut">
+        <a href="{{pfx}}auth/index.html" class="btn-outline-green d-none d-lg-block text-decoration-none">Login</a>
+        <a href="{{pfx}}auth/sign-up.html" class="btn-primary-green text-decoration-none">Sign Up</a>
+      </div>
+      <div class="d-flex align-items-center gap-3 d-none" id="actionsLoggedIn">
+        <a href="{{dashHref}}" class="btn btn-sm fw-semibold d-none d-lg-inline-flex align-items-center gap-1 text-decoration-none" id="adminDashLink" style="display:none;color:#09710D;">
+          <span class="material-symbols-outlined fs-6">dashboard</span> Dashboard
+        </a>
+        <button class="btn btn-sm btn-outline-secondary rounded-circle p-1 position-relative border-0" style="width:40px;height:40px;text-decoration:none;" onclick="location.href='{{pfx}}public/notifications.html'">
+          <span class="material-symbols-outlined text-secondary" style="line-height:1;">notifications</span>
+          <span id="notifBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:9px;min-width:16px;line-height:1.2;padding:2px 4px;display:none;">0</span>
+        </button>
+        <div class="d-flex align-items-center gap-2">
+          <a href="{{pfx}}profile/greeneco/profile.html" style="text-decoration:none;display:flex;align-items:center;gap:8px;">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=72" alt="" class="auth-user-img" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+            <span class="d-none d-lg-inline fw-semibold small nav-underline auth-user-name" style="color:#09710D;">User</span>
+          </a>
+        </div>
+        <button class="btn btn-sm btn-outline-green border-0 d-none d-lg-block" onclick="appLogout()" style="font-size:13px;cursor:pointer;">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>

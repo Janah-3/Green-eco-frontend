@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Waste Categories Management - Bin2Earn Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="../tailwind.config.js"></script>
+<link rel="stylesheet" href="../assets/css/design-system.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body class="flex h-screen overflow-hidden bg-gray-50 text-gray-900">
+    <div id="sidebar-container" class="w-72 flex-shrink-0 h-full bg-brand-dark"></div>
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <main class="flex-1 overflow-y-auto p-8">
+            <div class="max-w-7xl mx-auto w-full animate-fade-in-up">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-4xl font-extrabold text-gray-900">Waste Categories</h2>
+<p class="text-gray-500 mt-1">Manage material types and their current market valuation.</p>
+</div>
+<button class="btn btn-primary" onclick="openCatModal()">
+<span class="material-symbols-outlined">add</span>
+            Add New Category
+        </button>
+</div>
+<div class="card overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50 border-b border-gray-200">
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Name</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Description</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Points per Kg</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Price per KG (EGP)</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody id="categories-table-body" class="divide-y divide-gray-200">
+<tr><td colspan="5" class="p-8 text-center text-gray-500"><span class="material-symbols-outlined animate-spin text-brand-light mb-2 inline-block">progress_activity</span><p class="mt-2">Loading categories...</p></td></tr>
+</tbody>
+</table>
+<div class="p-4 bg-gray-50 border-t border-gray-200 flex justify-between items-center">
+<span class="text-sm text-gray-500 font-medium">Showing 4 of 4 categories</span>
+<div class="flex gap-2">
+<button class="px-4 py-1.5 border border-gray-200 rounded-lg text-sm font-bold text-gray-400 disabled:opacity-30" disabled="">Previous</button>
+<button class="px-4 py-1.5 border border-gray-200 rounded-lg text-sm font-bold hover:bg-gray-50 transition-colors text-gray-900">Next</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+<a href="WasteCategories.html" class="card p-6 block no-underline">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-bold text-gray-900">Global Trend</h3>
+<div class="p-2 bg-success/10 rounded-full">
+<span class="material-symbols-outlined text-success">trending_up</span>
+</div>
+</div>
+<p class="text-2xl font-bold text-brand-dark">Paper ↑ 12%</p>
+<p class="text-sm text-gray-500 mt-2">Market price for recycled paper has increased significantly this quarter.</p>
+</a>
+<a href="WasteCategories.html" class="card p-6 block no-underline">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-bold text-gray-900">Highest Value</h3>
+<div class="p-2 bg-warning/10 rounded-full">
+<span class="material-symbols-outlined text-warning">stars</span>
+</div>
+</div>
+<p class="text-2xl font-bold text-brand-dark">Metal (8.00 EGP)</p>
+<p class="text-sm text-gray-500 mt-2">Aluminum and copper derivatives currently hold the highest yield per KG.</p>
+</a>
+<a href="WasteCategories.html" class="card p-6 block no-underline">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-bold text-gray-900">Last Adjustment</h3>
+<div class="p-2 bg-brand-dark/10 rounded-full">
+<span class="material-symbols-outlined text-brand-dark">history</span>
+</div>
+</div>
+<p class="text-2xl font-bold text-brand-dark">Oct 24, 2023</p>
+<p class="text-sm text-gray-500 mt-2">System-wide price synchronization was completed successfully 4 days ago.</p>
+</a>
+</div>
+            </div>
+        </main>
+    </div>
+
+<div class="modal-overlay hidden" id="addModal">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-md" onclick="closeCatModal()"></div>
+  <div class="modal-content">
+    <div class="p-6 border-b border-gray-200 flex items-center justify-between bg-brand-dark text-white">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
+          <span class="material-symbols-outlined">category</span>
+        </div>
+        <h2 class="font-headline-md text-xl font-bold tracking-tight" id="cat-modal-title">Add New Category</h2>
+      </div>
+      <button class="hover:bg-white/10 p-2 rounded-full transition-colors" onclick="closeCatModal()">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="p-6 space-y-6">
+      <div>
+        <label class="block text-xs font-extrabold text-gray-500 uppercase tracking-widest mb-2">Category Name</label>
+        <input class="input" placeholder="e.g. Cardboard, Copper" type="text" id="cat-name" aria-label="e.g. Cardboard, Copper">
+      </div>
+      <div>
+        <label class="block text-xs font-extrabold text-gray-500 uppercase tracking-widest mb-2">Points per KG</label>
+        <input class="input" placeholder="0" type="number" id="cat-points" min="0" aria-label="0">
+      </div>
+      <div>
+        <label class="block text-xs font-extrabold text-gray-500 uppercase tracking-widest mb-2">Price per KG (EGP)</label>
+        <div class="relative">
+          <input class="input pr-16" placeholder="0.00" step="0.01" type="number" id="cat-price" aria-label="0.00">
+          <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 font-bold text-sm">EGP / KG</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 p-4 bg-brand-dark/5 rounded-lg border border-brand-dark/10">
+        <span class="material-symbols-outlined text-brand-dark">info</span>
+        <p class="text-xs text-gray-700 leading-relaxed">Adjusting the price will take effect immediately for all upcoming pickup requests.</p>
+      </div>
+      <p id="cat-msg" class="text-xs"></p>
+    </div>
+    <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-end gap-3 bg-gray-50">
+      <button class="btn btn-ghost" onclick="closeCatModal()">Cancel</button>
+      <button class="btn btn-primary" id="cat-save-btn">Save Category</button>
+    </div>
+  </div>
+</div>
+
+<script>
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCatModal();
+    });
+    document.getElementById('addModal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('addModal')) closeCatModal();
+    });
+</script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/categories.js"></script>
+</body></html>

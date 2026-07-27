@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GreenEco | Reports &amp; PDF Generation</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="../tailwind.config.js"></script>
+<link rel="stylesheet" href="../assets/css/design-system.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body class="flex h-screen overflow-hidden bg-gray-50 text-gray-900">
+    <div id="sidebar-container" class="w-72 flex-shrink-0 h-full bg-brand-dark"></div>
+    
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+
+        
+        <main class="flex-1 overflow-y-auto p-8">
+            <div class="max-w-7xl mx-auto w-full animate-fade-in-up">
+                <!-- Page Header -->
+<div class="flex items-end justify-between mb-8">
+<div>
+<h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">Reports &amp; PDF Generation</h1>
+<p class="font-body-md text-gray-500 mt-1 opacity-80">Configure and download operational performance summaries.</p>
+</div>
+<div class="flex gap-3">
+<a href="ReportsPDF.html" class="btn btn-outline no-underline">
+<span class="material-symbols-outlined text-lg">description</span>
+                Saved Reports
+            </a>
+<button class="btn btn-primary" id="generate-report-btn" onclick="document.getElementById('report-from').focus(); document.querySelector('.card.p-8')?.scrollIntoView({ behavior: 'smooth' })">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+                Generate Report
+            </button>
+</div>
+</div>
+<!-- KPI Summary Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+<a href="ReportsPDF.html" class="kpi-card block no-underline">
+<div class="w-12 h-12 rounded-full bg-brand-dark/10 flex items-center justify-center text-brand-dark mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">file_present</span>
+</div>
+<p class="text-gray-500 text-sm font-bold uppercase tracking-wider mb-1">Total Generated</p>
+<h3 class="text-4xl font-extrabold text-gray-900">1,284</h3>
+<div class="mt-2 flex items-center gap-1 text-success text-xs font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+12.5% this month</span>
+</div>
+</a>
+<a href="ReportsPDF.html" class="kpi-card block no-underline">
+<div class="w-12 h-12 rounded-full bg-paper-blue/10 flex items-center justify-center text-paper-blue mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">summarize</span>
+</div>
+<p class="text-gray-500 text-sm font-bold uppercase tracking-wider mb-1">Monthly Reports</p>
+<h3 class="text-4xl font-extrabold text-gray-900">48</h3>
+<div class="mt-2 flex items-center gap-1 text-gray-500 text-xs font-bold opacity-60">
+<span>Generated this quarter</span>
+</div>
+</a>
+<a href="ReportsPDF.html" class="kpi-card block no-underline">
+<div class="w-12 h-12 rounded-full bg-plastic-yellow/10 flex items-center justify-center text-plastic-yellow mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">download</span>
+</div>
+<p class="text-gray-500 text-sm font-bold uppercase tracking-wider mb-1">Total Downloads</p>
+<h3 class="text-4xl font-extrabold text-gray-900">892</h3>
+<div class="mt-2 flex items-center gap-1 text-success text-xs font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+8.3% vs last month</span>
+</div>
+</a>
+<a href="ReportsPDF.html" class="kpi-card block no-underline">
+<div class="w-12 h-12 rounded-full bg-warning-amber/10 flex items-center justify-center text-warning-amber mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+</div>
+<p class="text-gray-500 text-sm font-bold uppercase tracking-wider mb-1">Last Export</p>
+<h3 class="text-4xl font-extrabold text-gray-900">Oct 26</h3>
+<div class="mt-2 flex items-center gap-1 text-gray-500 text-xs font-bold opacity-60">
+<span>3 days ago</span>
+</div>
+</a>
+</div>
+<!-- Report Configuration & Scope Side-by-side -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+<!-- Configuration Card -->
+<div class="lg:col-span-2 card p-8">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-full bg-brand-dark/10 flex items-center justify-center text-brand-dark">
+<span class="material-symbols-outlined">settings_applications</span>
+</div>
+<div>
+<h3 class="font-headline-md text-gray-900">Report Configuration</h3>
+<p class="text-sm text-gray-500">Select date range and waste categories to include.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-bold text-gray-500 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+                        From Date
+                    </label>
+<input class="input" type="date" id="report-from" aria-label="Report from">
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold text-gray-500 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+                        To Date
+                    </label>
+<input class="input" type="date" id="report-to" aria-label="Report to">
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-gray-200">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+<div class="flex flex-wrap gap-3">
+<span class="text-sm font-bold text-gray-500 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">filter_alt</span>
+                    Waste Types:
+                </span>
+<label class="flex items-center gap-2 px-3 py-1.5 bg-gray-50 rounded-lg border border-gray-200 cursor-pointer hover:bg-brand-dark/5 hover:border-brand-dark/20 transition-colors">
+<input checked="" class="accent-brand-dark" type="checkbox" aria-label="Checkbox">
+<span class="w-2 h-2 rounded-full bg-paper-blue"></span>
+<span class="text-xs font-semibold text-gray-600">Paper</span>
+</label>
+<label class="flex items-center gap-2 px-3 py-1.5 bg-gray-50 rounded-lg border border-gray-200 cursor-pointer hover:bg-brand-dark/5 hover:border-brand-dark/20 transition-colors">
+<input checked="" class="accent-brand-dark" type="checkbox" aria-label="Checkbox">
+<span class="w-2 h-2 rounded-full bg-plastic-yellow"></span>
+<span class="text-xs font-semibold text-gray-600">Plastic</span>
+</label>
+<label class="flex items-center gap-2 px-3 py-1.5 bg-gray-50 rounded-lg border border-gray-200 cursor-pointer hover:bg-brand-dark/5 hover:border-brand-dark/20 transition-colors">
+<input checked="" class="accent-brand-dark" type="checkbox" aria-label="Checkbox">
+<span class="w-2 h-2 rounded-full bg-metal-silver"></span>
+<span class="text-xs font-semibold text-gray-600">Metal</span>
+</label>
+<label class="flex items-center gap-2 px-3 py-1.5 bg-gray-50 rounded-lg border border-gray-200 cursor-pointer hover:bg-brand-dark/5 hover:border-brand-dark/20 transition-colors">
+<input class="accent-brand-dark" type="checkbox" aria-label="Checkbox">
+<span class="w-2 h-2 rounded-full bg-glass-teal"></span>
+<span class="text-xs font-semibold text-gray-600">Glass</span>
+</label>
+</div>
+<button class="btn btn-primary" id="generate-pdf-btn">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+                Generate PDF
+            </button>
+</div>
+</div>
+<div class="mt-4"><p id="report-msg" class="text-xs"></p></div>
+</div>
+<!-- Report Scope Sidebar -->
+<div class="card p-8 flex flex-col relative overflow-hidden">
+<div class="absolute -right-8 -bottom-8 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[160px] text-brand-dark">description</span>
+</div>
+<div class="relative z-10 flex-1">
+<div class="w-12 h-12 rounded-full bg-brand-dark/10 flex items-center justify-center text-brand-dark mb-5">
+<span class="material-symbols-outlined">info</span>
+</div>
+<h4 class="font-headline-md text-gray-900 mb-2">Report Scope</h4>
+<p class="text-sm text-gray-500 leading-relaxed mb-6">
+                Generated reports contain granular data on operational metrics across all regions.
+            </p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 text-sm text-gray-600">
+<span class="w-6 h-6 rounded-full bg-brand-dark/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-brand-dark text-sm">check_circle</span>
+</span>
+                    Total collected waste metrics
+                </li>
+<li class="flex items-center gap-3 text-sm text-gray-600">
+<span class="w-6 h-6 rounded-full bg-brand-dark/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-brand-dark text-sm">check_circle</span>
+</span>
+                    Fleet operational efficiency
+                </li>
+<li class="flex items-center gap-3 text-sm text-gray-600">
+<span class="w-6 h-6 rounded-full bg-brand-dark/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-brand-dark text-sm">check_circle</span>
+</span>
+                    Driver performance KPIs
+                </li>
+<li class="flex items-center gap-3 text-sm text-gray-600">
+<span class="w-6 h-6 rounded-full bg-brand-dark/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-brand-dark text-sm">check_circle</span>
+</span>
+                    Revenue &amp; voucher distribution
+                </li>
+</ul>
+</div>
+<div class="relative z-10 mt-auto pt-6 border-t border-gray-200">
+<a href="ReportsPDF.html" class="btn btn-outline w-full no-underline">
+<span class="material-symbols-outlined text-sm">visibility</span>
+                View Sample Report
+            </a>
+</div>
+</div>
+</div>
+<!-- Historical Reports Archive -->
+<section class="card overflow-hidden">
+<div class="px-8 py-6 border-b border-gray-200 flex items-center justify-between bg-white">
+<div>
+<h4 class="font-headline-md text-gray-900">Historical Reports Archive</h4>
+<p class="text-sm text-gray-500">Previously generated PDF reports available for download.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="btn btn-ghost">
+<span class="material-symbols-outlined text-lg">search</span>
+</button>
+<button class="btn btn-ghost">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50 border-b border-gray-300">
+<th class="bg-gray-50 text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">Report ID</th>
+<th class="bg-gray-50 text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">Generated Date</th>
+<th class="bg-gray-50 text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">Period Covered</th>
+<th class="bg-gray-50 text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">File Size</th>
+<th class="bg-gray-50 text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+        <tbody id="reports-table-body" class="divide-y divide-gray-200">
+        <tr><td colspan="5" class="px-6 py-8 text-center text-gray-500"><span class="material-symbols-outlined animate-spin text-brand-light mb-2 inline-block">progress_activity</span><p class="mt-2">Loading reports...</p></td></tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-5 bg-gray-50 border-t border-gray-200 flex items-center justify-between">
+<p class="text-sm text-gray-500">Showing <span class="font-bold text-gray-900">1 - 4</span> of <span class="font-bold text-gray-900">1,284</span> reports</p>
+<div class="flex items-center gap-2">
+<button class="pagination-btn pagination-btn-inactive">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="pagination-btn pagination-btn-active">1</button>
+<button class="pagination-btn pagination-btn-inactive">2</button>
+<button class="pagination-btn pagination-btn-inactive">3</button>
+<span class="text-sm text-gray-400 px-1">...</span>
+<button class="pagination-btn pagination-btn-inactive">64</button>
+<button class="pagination-btn pagination-btn-inactive">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+            </div>
+        </main>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const generateBtn = document.getElementById('generate-pdf-btn');
+        if (generateBtn) {
+            generateBtn.addEventListener('click', async () => {
+                const from = document.getElementById('report-from').value;
+                const to = document.getElementById('report-to').value;
+                const msg = document.getElementById('report-msg');
+                if (!from || !to) { msg.textContent = 'Select from and to dates.'; msg.className = 'text-xs text-error'; return; }
+                msg.textContent = '';
+
+                const originalContent = generateBtn.innerHTML;
+                generateBtn.innerHTML = `
+                    <svg class="animate-spin -ml-1 mr-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Generating...
+                `;
+                generateBtn.disabled = true;
+
+                try {
+                    const res = await api.post('/api/admin/reports/generate', { from, to });
+                    if (res && res.success) {
+                        generateBtn.innerHTML = `<span class="material-symbols-outlined">check</span> Generated`;
+                        generateBtn.classList.replace('bg-brand-dark', 'bg-success');
+                        msg.textContent = 'Report generated successfully.';
+                        msg.className = 'text-xs text-success';
+                        setTimeout(() => location.reload(), 1500);
+                    } else {
+                        msg.textContent = res?.message || 'Failed to generate report.';
+                        msg.className = 'text-xs text-error';
+                        generateBtn.innerHTML = originalContent;
+                        generateBtn.disabled = false;
+                    }
+                } catch (e) {
+                    msg.textContent = 'Network error.';
+                    msg.className = 'text-xs text-error';
+                    generateBtn.innerHTML = originalContent;
+                    generateBtn.disabled = false;
+                }
+            });
+        }
+    });
+</script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/reports.js"></script>
+</body></html>

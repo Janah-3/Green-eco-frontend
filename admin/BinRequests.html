@@ -1,0 +1,155 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>GreenEco | Bin Requests Management</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="../tailwind.config.js"></script>
+    <link rel="stylesheet" href="../assets/css/design-system.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body class="flex h-screen overflow-hidden bg-gray-50 text-gray-900">
+    <!-- Sidebar Wrapper -->
+    <div id="sidebar-container" class="w-72 flex-shrink-0 h-full bg-brand-dark"></div>
+
+    <!-- Right Side Wrapper -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+
+
+      <!-- Main Content Area -->
+      <main class="flex-1 overflow-y-auto p-8">
+        <div class="max-w-7xl mx-auto w-full animate-fade-in-up">
+          <!-- Page Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h2 class="text-4xl font-extrabold text-gray-900">Bin Requests Management</h2>
+              <p class="text-body-md text-gray-500">Monitor and manage recycling bin delivery requests across the region.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[18px]">search</span>
+                <input type="text" id="bin-search" placeholder="Search by name or email..." class="input pl-9 pr-3 py-2 text-sm w-56" aria-label="Search by name or email...">
+              </div>
+            </div>
+          </div>
+          <!-- Filters & Stats Section -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Filter Card -->
+            <div class="lg:col-span-12 card p-5 flex flex-wrap items-center gap-4 mt-7">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-brand-dark">filter_list</span>
+                <span class="text-sm font-bold text-gray-500">Filter by Status:</span>
+              </div>
+              <div class="flex flex-wrap gap-2" id="bin-filter-group"></div>
+            </div>
+            <!-- Main Data Table -->
+            <div class="lg:col-span-12 card overflow-hidden flex flex-col">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-gray-50 border-b border-gray-300">
+                      <th class="bg-gray-50 text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">Request ID</th>
+                      <th class="bg-gray-50 text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">User Name</th>
+                      <th class="bg-gray-50 text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">Delivery Address</th>
+                      <th class="bg-gray-50 text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">Qty</th>
+                      <th class="bg-gray-50 text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">Price</th>
+                      <th class="bg-gray-50 text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">Date Requested</th>
+                      <th class="bg-gray-50 text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">Status</th>
+                      <th class="bg-gray-50 text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bin-requests-table-body" class="divide-y divide-gray-200">
+                    <tr><td colspan="8" class="px-6 py-8 text-center text-gray-500"><span class="material-symbols-outlined animate-spin text-brand-light mb-2 inline-block">progress_activity</span><p class="mt-2">Loading bin requests...</p></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- KPI Summary Row -->
+              <div class="bg-gray-50 border-t border-gray-300 p-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  <div class="flex items-center gap-4 no-underline">
+                    <div class="w-12 h-12 rounded-lg bg-warning/10 flex items-center justify-center">
+                      <span class="material-symbols-outlined text-warning" style="font-variation-settings: &quot;FILL&quot; 1">pending_actions</span>
+                    </div>
+                    <div>
+                      <p class="text-label-md font-label-md text-gray-500">Pending</p>
+                      <p class="text-headline-md font-headline-md text-gray-900 bin-stat-value">0</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-4 border-l border-gray-300 pl-8 no-underline">
+                    <div class="w-12 h-12 rounded-lg bg-warning/10 flex items-center justify-center">
+                      <span class="material-symbols-outlined text-warning" style="font-variation-settings: &quot;FILL&quot; 1">local_shipping</span>
+                    </div>
+                    <div>
+                      <p class="text-label-md font-label-md text-gray-500">Dispatched</p>
+                      <p class="text-headline-md font-headline-md text-gray-900 bin-stat-value">0</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-4 border-l border-gray-300 pl-8 no-underline">
+                    <div class="w-12 h-12 rounded-lg bg-success/10 flex items-center justify-center">
+                      <span class="material-symbols-outlined text-success" style="font-variation-settings: &quot;FILL&quot; 1">check_circle</span>
+                    </div>
+                    <div>
+                      <p class="text-label-md font-label-md text-gray-500">Delivered</p>
+                      <p class="text-headline-md font-headline-md text-gray-900 bin-stat-value">0</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Footer Pagination -->
+            <div class="lg:col-span-12 flex items-center justify-between">
+              <p class="text-body-md text-gray-500" id="bin-pagination-info">Loading...</p>
+              <div class="flex items-center gap-2" id="bin-pagination"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.querySelectorAll("tbody tr").forEach((row) => {
+        row.addEventListener("click", (e) => {
+          if (e.target.closest("a, button")) return;
+        });
+      });
+    </script>
+
+<div id="bin-status-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 hidden transition-opacity">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm mx-4 p-8 animate-modal-in">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="text-xl font-extrabold text-gray-900">Update Bin Status</h3>
+      <button class="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors" onclick="closeStatusModal()">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="space-y-5">
+      <div>
+        <label class="block text-sm font-bold text-gray-700 mb-1.5">New Status</label>
+        <select id="bin-status-select" class="input w-full">
+          <option value="1">Pending</option>
+          <option value="2">Dispatched</option>
+          <option value="3">Delivered</option>
+          <option value="4">Canceled</option>
+        </select>
+      </div>
+      <p id="bin-status-msg" class="text-xs"></p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" class="btn btn-outline" onclick="closeStatusModal()">Cancel</button>
+        <button type="button" class="btn btn-primary" id="submit-bin-status" onclick="submitBinStatus()">Update Status</button>
+      </div>
+    </div>
+  </div>
+</div>
+    <script src="../assets/js/layout.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/bin-requests.js"></script>
+  </body>
+</html>

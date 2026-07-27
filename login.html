@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bin2Earn | Admin Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="tailwind.config.js"></script>
+<link rel="stylesheet" href="assets/css/design-system.css">
+</head>
+<body class="bg-gray-50 flex items-center justify-center h-screen">
+    <div class="card p-8 w-full max-w-md animate-fade-in-up">
+        <div class="flex flex-col items-center mb-10">
+            <div class="w-20 h-20 rounded-lg bg-brand-light flex items-center justify-center mb-6 shadow-sm">
+                <span class="material-symbols-outlined text-white text-4xl">eco</span>
+            </div>
+            <h1 class="text-3xl font-extrabold text-brand-dark mb-1">Bin2Earn</h1>
+            <p class="text-base text-gray-500 font-medium">Admin Portal Login</p>
+        </div>
+
+        <form id="login-form" class="space-y-6">
+            <div id="error-msg" class="hidden bg-red-100 border border-red-200 text-red-700 text-sm p-3 rounded-lg font-medium text-center"></div>
+            
+            <div class="space-y-1.5">
+                <label class="block text-sm font-bold text-gray-900">Email</label>
+                <input type="email" id="email" class="input w-full p-2.5 border rounded-lg" placeholder="admin@greeneco.com" required aria-label="Email address">
+            </div>
+            
+            <div class="space-y-1.5">
+                <label class="block text-sm font-bold text-gray-900">Password</label>
+                <input type="password" id="password" class="input w-full p-2.5 border rounded-lg" placeholder="••••••••" required aria-label="Password">
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-primary w-full py-3.5 text-lg mt-8 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-semibold transition">
+                Sign In
+            </button>
+        </form>
+    </div>
+
+    <script src="assets/js/api.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const errorMsg = document.getElementById('error-msg');
+            
+            btn.textContent = 'Signing in...';
+            btn.disabled = true;
+            errorMsg.classList.add('hidden');
+
+            try {
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+
+                // Support both `apiPost()` global helper and `api.post()` namespace
+                const fetchMethod = (typeof apiPost === 'function') 
+                    ? apiPost 
+                    : (typeof api !== 'undefined' && api.post) ? api.post.bind(api) : null;
+
+                if (!fetchMethod) {
+                    throw new Error('API client not found. Check if assets/js/api.js loaded correctly.');
+                }
+
+                // Call login endpoint relative to proxy server (/api/login)
+                const res = await fetchMethod('/api/login', { email, password });
+
+                if (res && res.data && res.data.token) {
+                    const saveToken = typeof setToken === 'function' ? setToken : (api && api.setToken);
+                    const saveUser = typeof setUser === 'function' ? setUser : (api && api.setUser);
+
+                    if (saveToken) saveToken(res.data.token);
+                    if (saveUser && res.data.user) saveUser(res.data.user);
+
+                    // Check if user has administrative privileges
+                    const user = res.data.user;
+                    if (user && (user.role === 'admin' || user.role === 'super_admin')) {
+                        window.location.href = 'overview.html';
+                    } else {
+                        throw new Error('Access denied. Administrator privileges required.');
+                    }
+                    return;
+                }
+                
+                throw new Error((res && res.message) || 'Invalid email or password.');
+
+            } catch (err) {
+                console.error('Login error:', err);
+                errorMsg.textContent = err.message || 'Invalid credentials. Please try again.';
+                errorMsg.classList.remove('hidden');
+            } finally {
+                btn.textContent = 'Sign In';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

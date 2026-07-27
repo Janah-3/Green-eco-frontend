@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GreenEco Admin - User Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="../tailwind.config.js"></script>
+<link rel="stylesheet" href="../assets/css/design-system.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body class="flex h-screen overflow-hidden bg-gray-50 text-gray-900">
+    <!-- Sidebar Wrapper -->
+    <div id="sidebar-container" class="w-72 flex-shrink-0 h-full bg-brand-dark"></div>
+
+    <!-- Right Side Wrapper -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto p-8">
+            <div class="max-w-7xl mx-auto w-full animate-fade-in-up">
+
+                <!-- Navigation Header -->
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <a class="flex items-center gap-1 text-brand-dark font-label-md mb-2 hover:underline transition-all" href="UserManagement.html">
+                            <span class="material-symbols-outlined text-sm">arrow_back</span>
+                            Back to Users
+                        </a>
+                        <h3 class="text-4xl font-extrabold text-gray-900">User Details: <span id="page-title">—</span></h3>
+                    </div>
+                    <div class="flex gap-3">
+                        <button id="suspend-btn" class="btn btn-outline hidden">
+                            <span class="material-symbols-outlined" id="suspend-icon">lock</span>
+                            <span id="suspend-label">Suspend User</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading state -->
+                <div id="loading-state" class="flex items-center justify-center py-24 text-gray-400">
+                    <span class="material-symbols-outlined animate-spin mr-2">sync</span> Loading user data…
+                </div>
+
+                <!-- Error state -->
+                <div id="error-state" class="hidden text-center py-24 text-error">
+                    <span class="material-symbols-outlined text-4xl">error</span>
+                    <p class="mt-2 font-semibold" id="error-msg">Failed to load user.</p>
+                </div>
+
+                <div id="user-content" class="hidden space-y-8">
+
+                    <!-- Profile Header Card & Environmental Impact -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Profile Header Card -->
+                        <div class="lg:col-span-2 bg-white shadow-md border border-gray-100 rounded-lg p-8 flex flex-col md:flex-row gap-8 items-start md:items-center">
+                            <div class="relative">
+                                <img id="user-avatar" alt="User avatar"
+                                    class="w-32 h-32 rounded-full object-cover border-4 border-brand-dark/20"
+                                    src="https://ui-avatars.com/api/?name=User&background=1a3c5e&color=fff&size=128">
+                                <div id="status-dot" class="absolute bottom-1 right-1 w-6 h-6 border-2 border-white rounded-full bg-gray-300"></div>
+                            </div>
+                            <div class="flex-1 space-y-4">
+                                <div>
+                                    <div class="flex items-center gap-3 mb-1">
+                                        <h4 class="font-headline-md text-headline-md" id="user-name">—</h4>
+                                        <span id="user-status-badge" class="px-3 py-1 rounded-lg text-xs font-bold uppercase">—</span>
+                                    </div>
+                                    <p class="text-gray-500 font-body-md">
+                                        Member since <span id="user-since">—</span> &middot; ID: <span id="user-id-label">—</span>
+                                    </p>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-brand-dark">
+                                            <span class="material-symbols-outlined">mail</span>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500 font-label-md">Email Address</p>
+                                            <p class="font-body-md font-semibold" id="user-email">—</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-brand-dark">
+                                            <span class="material-symbols-outlined">call</span>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500 font-label-md">Phone Number</p>
+                                            <p class="font-body-md font-semibold" id="user-phone">—</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Points -->
+                            <div class="bg-brand-dark/10 border border-brand-dark/20 rounded-lg p-8 text-center min-w-[160px]">
+                                <p class="text-xs text-brand-blue font-label-md uppercase tracking-wider mb-2">Reward Points</p>
+                                <p class="text-display-lg font-display-lg text-brand-dark" id="user-points">—</p>
+                            </div>
+                        </div>
+
+                        <!-- Stats Card -->
+                        <div class="bg-white shadow-md border border-gray-100 rounded-lg p-8 flex flex-col justify-between border-t-4 border-brand-dark">
+                            <div class="space-y-6">
+                                <div>
+                                    <h5 class="font-label-md text-gray-500 flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
+                                        <span class="material-symbols-outlined text-[18px] text-brand-dark">eco</span>
+                                        Recycling Summary
+                                    </h5>
+                                </div>
+                                <div>
+                                    <p class="text-display-lg font-display-lg text-gray-900 leading-none mb-1">
+                                        <span id="user-total-kg">—</span> <span class="text-headline-md font-normal text-gray-500">kg</span>
+                                    </p>
+                                    <p class="text-body-md text-gray-500 font-medium">Total Waste Recycled</p>
+                                </div>
+                                <div class="space-y-3 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Total Pickups</span>
+                                        <span class="font-bold" id="user-total-pickups">—</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Completed</span>
+                                        <span class="font-bold text-success" id="user-completed-pickups">—</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Pending / Scheduled</span>
+                                        <span class="font-bold text-warning-amber" id="user-pending-pickups">—</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Addresses Section -->
+                    <section>
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-headline-md text-headline-md">Saved Addresses</h4>
+                        </div>
+                        <div id="addresses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <p class="text-gray-400 text-sm col-span-3">Loading…</p>
+                        </div>
+                    </section>
+
+                    <!-- Recycling History Table -->
+                    <section class="bg-white shadow-md border border-gray-100 rounded-lg overflow-hidden">
+                        <div class="px-6 py-5 border-b border-gray-200 flex items-center justify-between">
+                            <h4 class="font-headline-md text-headline-md">Pickup History</h4>
+                            <div class="flex items-center gap-2">
+                                <button onclick="filterHistory('all')" id="filter-all" class="btn btn-ghost text-brand-dark">All</button>
+                                <button onclick="filterHistory('delivered')" id="filter-delivered" class="btn btn-ghost">Completed</button>
+                                <button onclick="filterHistory('pending')" id="filter-pending" class="btn btn-ghost">Pending</button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">Request ID</th>
+                                        <th class="text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">Date</th>
+                                        <th class="text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">Status</th>
+                                        <th class="text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">Items</th>
+                                        <th class="text-gray-500 text-xs font-bold uppercase tracking-wider px-6 py-4">Points</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pickups-tbody" class="divide-y divide-gray-200">
+                                    <tr><td colspan="5" class="px-6 py-8 text-center text-gray-400">Loading…</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
+                            <p class="text-xs text-gray-500" id="pickups-count">—</p>
+                        </div>
+                    </section>
+
+                </div><!-- /user-content -->
+            </div>
+        </main>
+    </div>
+
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/user-details.js"></script>
+</body></html>

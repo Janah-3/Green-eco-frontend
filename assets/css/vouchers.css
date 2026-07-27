@@ -1,0 +1,203 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+
+:root {
+    --darkgreen: #09710D;
+    --lightgreen: #A9C44B;
+    --blue: #2E73B8;
+    --yellow: #E8B11A;
+
+    --danger-color: #D9534F;
+    --bg: #F7F9F4;
+    --white: #fff;
+    --border: #E4E8E2;
+    --text: #444;
+}
+
+.navbar-green {
+  background: #fff !important;
+  transition: background 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+
+.navbar-green.scrolled {
+  background: rgba(248,252,248,0.85) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(9,113,13,0.08);
+}
+
+.navbar-green .navbar-brand {
+  font-family: 'Plus Jakarta Sans', 'Manrope', sans-serif;
+  font-weight: 800;
+  color: #09710D !important;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-green .nav-link {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1a1a1a !important;
+  padding: 0.5rem 0 !important;
+  position: relative;
+  transition: color 0.25s ease;
+  font-family: 'Plus Jakarta Sans', 'Manrope', sans-serif;
+}
+
+.navbar-green .nav-link:hover,
+.navbar-green .nav-link.active {
+  color: #09710D !important;
+}
+
+/* hover underline effect */
+.navbar-green .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 100%;
+  height: 2px;
+  background: #09710D;
+  transition: transform 0.3s ease;
+  transform-origin: center;
+}
+
+.navbar-green .nav-link:hover::after,
+.navbar-green .nav-link.active::after {
+  transform: translateX(-50%) scaleX(0.7);
+}
+
+.navbar-green .nav-underline {
+  position: relative;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.navbar-green .nav-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 100%;
+  height: 2px;
+  background: #09710D;
+  transition: transform 0.3s ease;
+}
+
+.navbar-green .nav-underline:hover::after {
+  transform: translateX(-50%) scaleX(0.7);
+}
+
+
+
+
+
+.available-vouchers{
+    margin-top: 40px;
+}
+.voucher-card{
+
+    background: #fff;
+    border: 1px solid #B7D8C0;
+    border-radius: 18px;
+    padding: 18px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: .3s;
+
+}
+
+.voucher-card:hover{
+
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(0,0,0,.08);
+
+}
+
+.voucher-badge{
+
+    background: var(--darkgreen);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+
+}
+
+.brand-logo{
+
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+
+}
+
+.voucher-card h4{
+
+    font-weight: 700;
+    margin-bottom: 10px;
+
+}
+
+.voucher-card p{
+
+    color: #777;
+    margin-bottom: 10px;
+    min-height: 45px;
+
+}
+
+.points{
+
+    display: inline-block;
+    background: rgba(9,113,13,.1);
+    color: var(--darkgreen);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 17px;
+    margin-bottom: 18px;
+
+}
+
+.voucherbtn{
+
+    background: var(--darkgreen);
+    color: white;
+    border-radius: 50px;
+    padding: 11px;
+
+}
+
+.voucherbtn:hover{
+
+    background: #075d0a;
+    color: white;
+
+}
+
+
+
+
+
+
+
+
+footer a {
+  transition: color 0.2s ease !important;
+}
+
+footer ul li {
+  margin-bottom: 2px;
+}

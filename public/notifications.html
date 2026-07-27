@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — Bin2Earn</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,0..1" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" type="image/png" href="../assets/images/logo2.png">
+  <style>
+    .notif-item {
+      transition: background 0.2s, transform 0.2s;
+      cursor: pointer;
+      border-left: 4px solid transparent;
+    }
+    .notif-item:hover {
+      background: #f0fdf4;
+      transform: translateX(4px);
+    }
+    .notif-item.unread {
+      border-left-color: var(--green-500, #09710D);
+      background: #f7faf7;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+
+  <section class="py-5" style="margin-top:80px;min-height:70vh;">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+          <h2 class="section-heading mb-1">Notifications</h2>
+          <p class="text-secondary-emphasis mb-0">Stay updated on your recycling activity</p>
+        </div>
+        <button class="btn btn-sm btn-outline-secondary" onclick="markAllRead()">
+          <span class="material-symbols-outlined fs-6 me-1" style="vertical-align:middle;">done_all</span>
+          Mark All Read
+        </button>
+      </div>
+
+      <div id="notifList">
+        <div class="text-center py-5 text-secondary-emphasis" id="notifLoading">
+          <div class="spinner-border text-success mb-3" role="status"></div>
+          <p>Loading notifications...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:#3a9e3e;color:#f3f4f6;padding:2.5rem 0 1.5rem;">
+    <div class="container">
+      <div class="row g-5 text-center text-md-start">
+        <div class="col-md-6 col-lg-3">
+          <h6 class="fw-bold text-uppercase mb-3" style="font-size:1rem;letter-spacing:0.08em;color:#E8B11A;"><img src="../assets/images/logo2.png" alt="" style="height:32px;width:auto;vertical-align:middle;margin-right:8px;">Bin2Earn</h6>
+          <p style="color:rgba(255,255,255,0.88);font-size:0.95rem;line-height:1.8;">Bin2Earn is an expert-led recycling and environmental consultancy specializing in global waste management, circular economy solutions, and verifiable environmental impact projects worldwide.</p>
+        </div>
+        <div class="col-md-6 col-lg-2">
+          <h6 class="fw-bold text-uppercase mb-3" style="font-size:1rem;letter-spacing:0.08em;color:#E8B11A;">Quick Links</h6>
+          <ul class="list-unstyled" style="line-height:2.4;">
+            <li><a href="../index.html" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">Home</a></li>
+            <li><a href="../about.html" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">About</a></li>
+            <li><a href="#" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">Services</a></li>
+            <li><a href="#" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">Rewards</a></li>
+            <li><a href="../contact.html" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.88)'">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h6 class="fw-bold text-uppercase mb-3" style="font-size:1rem;letter-spacing:0.08em;color:#E8B11A;">Contact</h6>
+          <ul class="list-unstyled" style="line-height:2.4;">
+            <li style="color:rgba(255,255,255,0.88);font-size:0.95rem;">420 Recycle Way, Portland, OR 97201</li>
+            <li><a href="mailto:info@bin2earn.com" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">info@bin2earn.com</a></li>
+            <li><a href="tel:+18004733626" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">+1 (800) 473-3626</a></li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <h6 class="fw-bold text-uppercase mb-3" style="font-size:1rem;letter-spacing:0.08em;color:#E8B11A;">Newsletter</h6>
+          <p style="color:rgba(255,255,255,0.88);font-size:0.95rem;">Get our latest insights in your inbox.</p>
+          <form class="d-flex flex-column gap-2 mt-3">
+            <input type="text" class="form-control border-0" placeholder="Full Name" style="background:#fff;color:#333;border-radius:8px;padding:0.7rem 1rem;font-size:0.95rem;" aria-label="Full Name">
+            <input type="email" class="form-control border-0" placeholder="Email" style="background:#fff;color:#333;border-radius:8px;padding:0.7rem 1rem;font-size:0.95rem;" aria-label="Email">
+            <button type="submit" class="btn w-100 fw-bold py-2 border-0 d-flex align-items-center justify-content-center gap-2" style="background:#09710D;color:#fff;border-radius:8px;font-size:0.95rem;transition:background 0.2s;" onmouseenter="this.style.background='#3a9e3e'" onmouseleave="this.style.background='#09710D'"><span class="material-symbols-outlined fs-5">mail</span>Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <hr class="my-4" style="border-color:rgba(255,255,255,0.1);">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center">
+        <small style="color:rgba(255,255,255,0.6);font-size:0.9rem;">2026 Bin2Earn. All Rights Reserved.</small>
+        <div class="d-flex gap-3">
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.4)'">Privacy Policy</a>
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.4)'">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/navbar.js"></script>
+  <script src="../assets/js/auth-ui.js"></script>
+  <script>
+    // Escapes free-text values (notification title/message) before inserting into innerHTML.
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+   function renderNotif(n) {
+  var icons = { pickup: 'delete_sweep', reward: 'rewarded_ads', voucher: 'confirmation_number', system: 'info' };
+  return '<div class="notif-item d-flex align-items-start gap-3 p-3 rounded-3 mb-2' +
+    (n.read_at ? '' : ' unread') + '">' +
+    '<span class="material-symbols-outlined fs-4 mt-1" style="color:var(--green-600, #09710D);">' +
+    (icons[n.type] || 'notifications') + '</span>' +
+    '<div class="flex-grow-1">' +
+    '<div class="d-flex justify-content-between align-items-start">' +
+    '<h6 class="mb-1 fw-bold' + (n.read_at ? '' : '') + '">' +
+    escapeHtml(n.title || 'Notification') + '</h6>' +
+    '<small class="text-secondary-emphasis ms-2 text-nowrap" style="font-size:12px;">' +
+    (n.created_at ? new Date(n.created_at).toLocaleDateString() : '') + '</small>' +
+    '</div>' +
+    '<p class="mb-0 text-secondary-emphasis" style="font-size:14px;">' +
+    escapeHtml(n.body || '') + '</p>' + // <-- fixed: was n.message
+    '</div>' +
+    '</div>';
+}
+function markAllRead() {
+    const token = typeof getToken === 'function' 
+        ? getToken() 
+        : (localStorage.getItem("greeneco_token") || localStorage.getItem("token"));
+
+    fetch('http://localhost:3000/api/notifications/read-all', {
+        method: 'PATCH',
+        headers: {
+            'Authorization': token ? `Bearer ${token}` : '',
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        }
+    })
+    .then(function (response) {
+        if (!response.ok) throw new Error('Failed to mark notifications as read');
+        
+        // Update UI state locally after successful server response
+        document.querySelectorAll('.notif-item.unread').forEach(function (el) {
+            el.classList.remove('unread');
+        });
+
+        // Optional: Update badge counter to 0 if present
+        const badge = document.getElementById('notification-badge');
+        if (badge) badge.textContent = '0';
+    })
+    .catch(function (error) {
+        console.error('Error marking notifications as read:', error);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (typeof apiGet !== 'function') return;
+  var list = document.getElementById('notifList');
+  var loading = document.getElementById('notifLoading');
+  if (typeof getToken !== 'function' || !getToken()) {
+    if (loading) loading.innerHTML = '<p>Please <a href="../auth/index.html">log in</a> to view notifications.</p>';
+    return;
+  }
+  apiGet('/api/notifications').then(function (res) {
+    if (loading) loading.remove();
+
+    var notifications = (res && res.data && res.data.data) || []; // <-- fixed: unwrap nested pagination
+
+    if (res && res.success && notifications.length) {
+      var html = '';
+      for (var i = 0; i < notifications.length; i++) {
+        html += renderNotif(notifications[i]);
+      }
+      list.innerHTML = html;
+    } else {
+      list.innerHTML = '<div class="text-center py-5 text-secondary-emphasis">' +
+        '<span class="material-symbols-outlined fs-1 d-block mb-2" style="color:#aaa;">notifications_off</span>' +
+        '<p class="mb-0">No notifications yet.</p></div>';
+    }
+  }).catch(function () {
+    if (loading) loading.remove();
+    list.innerHTML = '<div class="text-center py-5 text-secondary-emphasis">' +
+      '<span class="material-symbols-outlined fs-1 d-block mb-2" style="color:#aaa;">error_outline</span>' +
+      '<p class="mb-0">Failed to load notifications.</p></div>';
+  });
+});
+  </script>
+</body>
+</html>

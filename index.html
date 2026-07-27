@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bin2Earn — Recycle Today Earn Tomorrow</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,0..1" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" type="image/png" href="assets/images/logo2.png">
+</head>
+<body>
+
+  <!-- ═══ Loading Screen ═══ -->
+  <div id="loader" style="position:fixed;inset:0;z-index:99999;background:var(--green-900);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.6s ease,visibility 0.6s ease;">
+    <div style="text-align:center;">
+      <div style="display:inline-block;animation:loaderSpin 1.2s ease-in-out infinite;">
+        <span class="material-symbols-outlined" style="font-size:64px;color:var(--green-300);">loop</span>
+      </div>
+      <div style="margin-top:1.5rem;font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:#fff;">Bin2Earn</div>
+      <div style="margin-top:0.75rem;width:120px;height:3px;background:rgba(255,255,255,0.15);border-radius:999px;overflow:hidden;margin-left:auto;margin-right:auto;">
+        <div id="loaderBar" style="height:100%;width:0%;background:var(--green-400);border-radius:999px;transition:width 0.1s linear;"></div>
+      </div>
+    </div>
+  </div>
+  <style>
+    @keyframes loaderSpin {
+      0% { transform: scale(0.8) rotate(0deg); opacity:0.4; }
+      50% { transform: scale(1.1) rotate(180deg); opacity:1; }
+      100% { transform: scale(0.8) rotate(360deg); opacity:0.4; }
+    }
+  </style>
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      var loader = document.getElementById('loader');
+      var bar = document.getElementById('loaderBar');
+      var start = Date.now();
+      var duration = 1500;
+
+      function tick() {
+        var elapsed = Date.now() - start;
+        var pct = Math.min(elapsed / duration * 100, 100);
+        bar.style.width = pct + '%';
+        if (pct < 100) { requestAnimationFrame(tick); }
+      }
+      requestAnimationFrame(tick);
+
+      setTimeout(function() {
+        loader.style.opacity = '0';
+        loader.style.visibility = 'hidden';
+        document.body.style.overflow = '';
+      }, duration + 200);
+    });
+    document.body.style.overflow = 'hidden';
+  </script>
+
+  <div id="navbar-container"></div>
+
+  <!-- ═══ Hero ═══ -->
+  <section class="hero-section d-flex align-items-center position-relative overflow-hidden" style="min-height:900px;">
+    <div class="position-absolute top-0 start-0 w-100 h-100" style="background:#3a9e3e;z-index:0;">
+      <img src="assets/images/soraa.png" alt="Eco" class="w-100 h-100" style="object-fit:cover;object-position:center 35%;filter:brightness(0.7);">
+      <div class="position-absolute top-0 start-0 w-100 h-100" style="background:linear-gradient(to right, rgba(0,33,16,0.5) 0%, rgba(0,33,16,0.1) 100%);"></div>
+    </div>
+    <div class="container position-relative" style="z-index:2;margin-top:3rem;">
+      <div class="row align-items-center g-5">
+        <div class="col-12 text-center fade-up">
+          <h1 class="display-heading mt-3 mx-auto text-white" style="max-width:800px;">
+            Leading the Way to a<br>
+            <span class="fst-italic" style="color:#c4db6a;">Sustainable Future.</span>
+          </h1>
+          <div class="fs-5 fw-bold mt-4 mb-2" style="color:#c4db6a;letter-spacing:0.05em;">Give it in, earn real value.</div>
+          <p class="text-white-50 fw-bold mt-3 mb-4 mx-auto" style="max-width:600px;font-size:0.9rem;">
+            We turn your trash into treasure. From curbside pickup to industrial recycling — Bin2Earn closes the loop so nothing goes to landfill.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-4 justify-content-center">
+            <a href="auth/sign-up.html" class="btn-primary-green px-5 py-3 fs-6 text-decoration-none"><span class="material-symbols-outlined fs-5 me-2" style="vertical-align:middle;">loop</span>Start Recycling</a>
+          </div>
+          <div class="d-flex flex-wrap gap-4 justify-content-center">
+            <span class="hero-tag" style="color:rgba(255,255,255,0.95);"><span class="material-symbols-outlined fs-5">verified</span> Zero-Waste Certified</span>
+            <span class="hero-tag" style="color:rgba(255,255,255,0.95);"><span class="material-symbols-outlined fs-5">groups</span> 50K+ Households Served</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Services ═══ -->
+  <section class="py-5" id="services">
+    <div class="container">
+      <div class="text-center mb-5 fade-up">
+        <span class="hero-badge">What We Recycle</span>
+        <h2 class="section-heading mt-3">Every Material Has a<br>Second Life.</h2>
+        <p class="text-secondary-emphasis fs-5 mx-auto" style="max-width:560px;">From your doorstep to industrial scrap — we process it all with cutting-edge sorting tech and zero-landfill commitment.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-3 fade-up">
+          <div class="feature-card feature-card-plastics text-center">
+            <div class="feature-icon mx-auto">
+              <span class="material-symbols-outlined">local_drink</span>
+            </div>
+            <h5 class="fw-bold mb-2" style="font-family:var(--font-display);">Plastics</h5>
+            <p class="text-secondary-emphasis small mb-0">PET, HDPE, PP, LDPE — sorted, cleaned, and pelletized for new life.</p>
+          </div>
+        </div>
+        <div class="col-md-3 fade-up">
+          <div class="feature-card feature-card-ewaste text-center">
+            <div class="feature-icon mx-auto">
+              <span class="material-symbols-outlined">tablet</span>
+            </div>
+            <h5 class="fw-bold mb-2" style="font-family:var(--font-display);">E-Waste</h5>
+            <p class="text-secondary-emphasis small mb-0">Circuits, batteries, metals — responsibly dismantled & recovered.</p>
+          </div>
+        </div>
+        <div class="col-md-3 fade-up">
+          <div class="feature-card feature-card-organic text-center">
+            <div class="feature-icon mx-auto">
+              <span class="material-symbols-outlined">eco</span>
+            </div>
+            <h5 class="fw-bold mb-2" style="font-family:var(--font-display);">Organic</h5>
+            <p class="text-secondary-emphasis small mb-0">Food scraps & yard waste turned into nutrient-rich compost.</p>
+          </div>
+        </div>
+        <div class="col-md-3 fade-up">
+          <div class="feature-card feature-card-paper text-center">
+            <div class="feature-icon mx-auto">
+              <span class="material-symbols-outlined">description</span>
+            </div>
+            <h5 class="fw-bold mb-2" style="font-family:var(--font-display);">Paper & Cardboard</h5>
+            <p class="text-secondary-emphasis small mb-0">100% fiber recovery. Recycled into new packaging within days.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ═══ How It Works ═══ -->
+  <section class="py-5" style="background:#dce8e0;">
+    <div class="container">
+      <div class="text-center mb-5 fade-up">
+        <span class="hero-badge">The Cycle</span>
+        <h2 class="section-heading mt-3">From Trash to Treasure<br>in 4 Steps.</h2>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-3 fade-up">
+          <div class="step-card step-card-collect">
+            <div class="step-number">1</div>
+            <div class="step-connector"></div>
+            <span class="material-symbols-outlined fs-1 text-success mb-2">delete</span>
+            <h5 class="fw-bold" style="font-family:var(--font-display);">Collect</h5>
+            <p class="text-secondary-emphasis small">We pick up your recyclables on your schedule — residential or commercial.</p>
+          </div>
+        </div>
+        <div class="col-md-3 fade-up">
+          <div class="step-card step-card-sort">
+            <div class="step-number">2</div>
+            <div class="step-connector"></div>
+            <span class="material-symbols-outlined fs-1 text-success mb-2">sort</span>
+            <h5 class="fw-bold" style="font-family:var(--font-display);">Sort</h5>
+            <p class="text-secondary-emphasis small">AI-powered optical sorters separate materials at 99.7% purity.</p>
+          </div>
+        </div>
+        <div class="col-md-3 fade-up">
+          <div class="step-card step-card-process">
+            <div class="step-number">3</div>
+            <div class="step-connector"></div>
+            <span class="material-symbols-outlined fs-1 text-success mb-2">manufacturing</span>
+            <h5 class="fw-bold" style="font-family:var(--font-display);">Process</h5>
+            <p class="text-secondary-emphasis small">Each material is cleaned, shredded, and remanufactured into raw inputs.</p>
+          </div>
+        </div>
+        <div class="col-md-3 fade-up">
+          <div class="step-card step-card-reenter">
+            <div class="step-number">4</div>
+            <span class="material-symbols-outlined fs-1 text-success mb-2">all_inclusive</span>
+            <h5 class="fw-bold" style="font-family:var(--font-display);">Re-enter</h5>
+            <p class="text-secondary-emphasis small">Materials go back to industry as new products — the loop continues.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Impact Dashboard ═══ -->
+  <section class="py-5 fade-up">
+    <div class="container">
+      <div class="dark-section position-relative overflow-hidden">
+        <div class="cta-blob" style="top:auto;bottom:-100px;right:-50px;width:400px;height:400px;"></div>
+        <div class="row align-items-center g-5 position-relative" style="z-index:1;">
+          <div class="col-lg-6">
+            <span class="hero-badge" style="background:var(--green-500);color:var(--green-900);">Live Impact</span>
+            <h2 class="section-heading mt-3 mb-3" style="color:var(--green-300);">Your Recycling,<br>Measured in Real Time.</h2>
+            <p class="mb-4" style="color:rgba(255,255,255,0.92);font-size:1.1rem;">Every household and business gets a live dashboard showing exactly how much waste they've diverted, CO₂ saved, and resources recovered.</p>
+            <ul class="list-unstyled">
+              <li class="d-flex gap-3 mb-3">
+                <span class="material-symbols-outlined text-success">monitoring</span>
+                <div>
+                  <strong>Live Tonnage Tracker</strong>
+                  <small class="d-block" style="color:rgba(255,255,255,0.82);">See your impact update in real-time per pickup.</small>
+                </div>
+              </li>
+              <li class="d-flex gap-3 mb-3">
+                <span class="material-symbols-outlined text-success">forest</span>
+                <div>
+                  <strong>Environmental Equivalents</strong>
+                  <small class="d-block" style="color:rgba(255,255,255,0.82);">"You saved the equivalent of X trees this month."</small>
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <span class="material-symbols-outlined text-success">emoji_events</span>
+                <div>
+                  <strong>Community Leaderboards</strong>
+                  <small class="d-block" style="color:rgba(255,255,255,0.82);">Friendly competition between neighborhoods & offices.</small>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-6 text-center">
+            <div class="d-inline-block bg-white bg-opacity-10 backdrop-blur rounded-4 p-4 border border-white border-opacity-20 neo-shadow" style="min-width:220px;transition:all 0.35s ease;cursor:default;" onmouseenter="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(58,158,62,0.3)'" onmouseleave="this.style.transform='translateY(0)';this.style.boxShadow=''">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="material-symbols-outlined" style="color:var(--green-300);">cycle</span>
+                <span class="fw-bold">Your Cycle Score</span>
+              </div>
+              <div class="fs-1 fw-bold" style="font-family:var(--font-display);color:var(--green-300);">87</div>
+              <div class="small" style="color:rgba(255,255,255,0.82);">out of 100</div>
+              <div class="progress mt-2" style="height:6px;background:rgba(255,255,255,0.15);">
+                <div class="progress-bar bg-success" style="width:87%;"></div>
+              </div>
+              <small class="d-block mt-2" style="color:rgba(255,255,255,0.7);">Top 10% of recyclers</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Rewards / Eco-Tokens (from ref) ═══ -->
+  <section class="py-5" style="background:var(--green-900);color:#fff;overflow:hidden;">
+    <div class="container">
+      <div class="row align-items-center g-5 fade-up">
+        <div class="col-lg-6">
+          <span class="hero-badge" style="background:var(--green-500);color:var(--green-900);">Ecosystem Incentives</span>
+          <h2 class="section-heading mt-3 mb-3" style="color:var(--green-300);">Recycle More,<br>Earn More.</h2>
+          <p class="mb-4" style="color:rgba(255,255,255,0.92);font-size:1.1rem;">Join the Bin2Earn Rewards network and earn credit for every kilogram of verifiable sustainable material processed.</p>
+          <div class="d-flex gap-4 mb-4">
+            <div class="bg-white bg-opacity-10 rounded-3 p-3 d-flex align-items-center gap-3 flex-grow-1">
+              <span class="material-symbols-outlined fs-1" style="color:var(--green-300);">token</span>
+              <div>
+                <strong>Eco-Tokens</strong>
+                <small class="d-block" style="color:rgba(255,255,255,0.82);">Trade tokens for reduced costs or upgrades.</small>
+              </div>
+            </div>
+            <div class="bg-white bg-opacity-10 rounded-3 p-3 d-flex align-items-center gap-3 flex-grow-1">
+              <span class="material-symbols-outlined fs-1" style="color:var(--green-300);">workspace_premium</span>
+              <div>
+                <strong>Tier Advancement</strong>
+                <small class="d-block" style="color:rgba(255,255,255,0.82);">Unlock priority routing & dedicated support.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 text-center position-relative fade-up">
+          <div class="position-relative overflow-hidden rounded-5 border border-success border-opacity-25 d-inline-block" style="max-width:560px;transition:all 0.4s ease;cursor:pointer;box-shadow:0 8px 32px rgba(0,0,0,0.12);" onmouseenter="this.style.transform='scale(1.02)';this.style.boxShadow='0 20px 60px rgba(58,158,62,0.35)'" onmouseleave="this.style.transform='scale(1)';this.style.boxShadow='0 8px 32px rgba(0,0,0,0.12)'">
+            <div style="overflow:hidden;border-radius:inherit;">
+              <img src="assets/images/soraa.png" alt="Nature" class="w-100" style="object-fit:cover;aspect-ratio:16/10;display:block;animation:kenBurns 12s ease-in-out infinite alternate;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Top Recyclers Leaderboard ═══ -->
+  <section class="py-5" style="background:#f4f9f6;">
+    <div class="container">
+      <div class="text-center mb-5 fade-up">
+        <span class="hero-badge" style="background:var(--green-500);color:var(--green-900);">Leaderboard</span>
+        <h2 class="section-heading mt-3">Top Recyclers<br>This Month</h2>
+        <p class="text-secondary-emphasis fs-5 mx-auto" style="max-width:560px;">Our community champions are setting the standard. Join them and climb the ranks.</p>
+      </div>
+      <div class="row justify-content-center fade-up">
+        <div class="col-lg-8">
+          <div class="position-relative overflow-hidden" style="border-radius:28px;background:linear-gradient(145deg,#0b3b2a,#3a9e3e);padding:3px;box-shadow:0 20px 60px rgba(58,158,62,0.3);">
+            <div style="border-radius:26px;background:#fafdfb;overflow:hidden;">
+              <table class="table align-middle mb-0" style="border-collapse:separate;border-spacing:0;">
+                <thead>
+                  <tr style="background:linear-gradient(135deg,#3a9e3e,#3a9e3e);color:#fff;">
+                    <th class="py-3 ps-4" style="font-size:0.8rem;letter-spacing:0.08em;font-weight:800;text-transform:uppercase;">Rank</th>
+                    <th class="py-3" style="font-size:0.8rem;letter-spacing:0.08em;font-weight:800;text-transform:uppercase;">Recycler</th>
+                    <th class="py-3" style="font-size:0.8rem;letter-spacing:0.08em;font-weight:800;text-transform:uppercase;">Location</th>
+                    <th class="py-3 text-end pe-4" style="font-size:0.8rem;letter-spacing:0.08em;font-weight:800;text-transform:uppercase;">Score</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                  <tr><td class="ps-4 py-3"><span class="d-inline-flex align-items-center justify-content-center fw-bold" style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#ffb300,#ff8f00);color:#fff;font-size:0.9rem;">1</span></td><td class="fw-bold py-3">Adam</td><td class="py-3" style="color:#555;">Egypt</td><td class="text-end pe-4 py-3"><span class="fw-bold" style="font-size:1.2rem;color:#e65100;">3,200</span></td></tr>
+                  <tr style="border-bottom:1px solid rgba(58,158,62,0.08);"><td class="ps-4 py-3"><span class="d-inline-flex align-items-center justify-content-center fw-bold" style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#b0b0b0,#808080);color:#fff;font-size:0.9rem;">2</span></td><td class="fw-bold py-3">Layla</td><td class="py-3" style="color:#555;">Egypt</td><td class="text-end pe-4 py-3"><span class="fw-bold" style="font-size:1.2rem;color:#555;">2,780</span></td></tr>
+                  <tr style="border-bottom:1px solid rgba(58,158,62,0.08);"><td class="ps-4 py-3"><span class="d-inline-flex align-items-center justify-content-center fw-bold" style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#cd7f32,#a0621e);color:#fff;font-size:0.9rem;">3</span></td><td class="fw-bold py-3">Youssef</td><td class="py-3" style="color:#555;">Egypt</td><td class="text-end pe-4 py-3"><span class="fw-bold" style="font-size:1.2rem;color:#8b4513;">1,950</span></td></tr>
+                  <tr style="border-bottom:1px solid rgba(58,158,62,0.08);"><td class="ps-4 py-3"><span class="d-inline-flex align-items-center justify-content-center fw-bold" style="width:32px;height:32px;border-radius:50%;background:#f0f0f0;color:var(--green-700);font-size:0.85rem;">4</span></td><td class="fw-bold py-3">Farida</td><td class="py-3" style="color:#555;">Egypt</td><td class="text-end pe-4 py-3"><span class="fw-bold" style="font-size:1.05rem;color:var(--green-700);">1,120</span></td></tr>
+                  <tr style="border-bottom:none;"><td class="ps-4 py-3"><span class="d-inline-flex align-items-center justify-content-center fw-bold" style="width:32px;height:32px;border-radius:50%;background:#f0f0f0;color:var(--green-700);font-size:0.85rem;">5</span></td><td class="fw-bold py-3">Karim</td><td class="py-3" style="color:#555;">Egypt</td><td class="text-end pe-4 py-3"><span class="fw-bold" style="font-size:1.05rem;color:var(--green-700);">890</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Testimonials ═══ -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5 fade-up">
+        <span class="hero-badge">Impact Stories</span>
+        <h2 class="section-heading mt-3">What Our Community Says</h2>
+      </div>
+      <div id="testimonialCarousel" class="carousel slide fade-up" data-bs-ride="carousel" data-bs-interval="3000">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="testimonial-card text-center p-5" style="border:1px solid rgba(58,158,62,0.35);">
+                  <div class="d-flex align-items-center justify-content-center gap-1 text-success mb-3">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                  </div>
+                  <p class="text-secondary-emphasis fs-5 mb-4" style="line-height:1.7;">"Bin2Earn helped us divert 73% of residential waste from landfill in the first year. The real-time dashboard made it easy to show residents their impact."</p>
+                  <div class="d-flex align-items-center justify-content-center gap-3">
+                    <div class="bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width:56px;height:56px;">
+                      <span class="material-symbols-outlined text-success fs-3">apartment</span>
+                    </div>
+                    <div class="text-start">
+                      <strong class="fs-6">Oakwood City Council</strong>
+                      <small class="d-block text-secondary">Municipal Partner</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="testimonial-card text-center p-5" style="border:1px solid rgba(58,158,62,0.35);">
+                  <div class="d-flex align-items-center justify-content-center gap-1 text-success mb-3">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                  </div>
+                  <p class="text-secondary-emphasis fs-5 mb-4" style="line-height:1.7;">"Their organic waste program turned our food scraps into compost we sell in-store. Full circle — and our customers love it."</p>
+                  <div class="d-flex align-items-center justify-content-center gap-3">
+                    <div class="bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width:56px;height:56px;">
+                      <span class="material-symbols-outlined text-success fs-3">store</span>
+                    </div>
+                    <div class="text-start">
+                      <strong class="fs-6">Purely Organic Markets</strong>
+                      <small class="d-block text-secondary">Retail Chain</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="testimonial-card text-center p-5" style="border:1px solid rgba(58,158,62,0.35);">
+                  <div class="d-flex align-items-center justify-content-center gap-1 text-success mb-3">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                  </div>
+                  <p class="text-secondary-emphasis fs-5 mb-4" style="line-height:1.7;">"We went from 2 bags of trash a week to just 1 every two weeks. The kids love watching our recycling score go up — it's a game!"</p>
+                  <div class="d-flex align-items-center justify-content-center gap-3">
+                    <div class="bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width:56px;height:56px;">
+                      <span class="material-symbols-outlined text-success fs-3">home</span>
+                    </div>
+                    <div class="text-start">
+                      <strong class="fs-6">The Garcias</strong>
+                      <small class="d-block text-secondary">Family of 4</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="testimonial-card text-center p-5" style="border:1px solid rgba(58,158,62,0.35);">
+                  <div class="d-flex align-items-center justify-content-center gap-1 text-success mb-3">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                  </div>
+                  <p class="text-secondary-emphasis fs-5 mb-4" style="line-height:1.7;">"Bin2Earn transformed our office recycling program. We cut landfill waste by 85% in just 3 months. Their team made it effortless."</p>
+                  <div class="d-flex align-items-center justify-content-center gap-3">
+                    <div class="bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width:56px;height:56px;">
+                      <span class="material-symbols-outlined text-success fs-3">business</span>
+                    </div>
+                    <div class="text-start">
+                      <strong class="fs-6">BrightTech Solutions</strong>
+                      <small class="d-block text-secondary">Corporate Partner</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="testimonial-card text-center p-5" style="border:1px solid rgba(58,158,62,0.35);">
+                  <div class="d-flex align-items-center justify-content-center gap-1 text-success mb-3">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                  </div>
+                  <p class="text-secondary-emphasis fs-5 mb-4" style="line-height:1.7;">"The Eco-Tokens program is genius. Our residents compete to recycle more, and the community engagement has been incredible."</p>
+                  <div class="d-flex align-items-center justify-content-center gap-3">
+                    <div class="bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width:56px;height:56px;">
+                      <span class="material-symbols-outlined text-success fs-3">location_city</span>
+                    </div>
+                    <div class="text-start">
+                      <strong class="fs-6">Greenfield Municipality</strong>
+                      <small class="d-block text-secondary">City Partner</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev" style="width:50px;height:50px;top:50%;transform:translateY(-50%);background:var(--green-600);border-radius:50%;">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next" style="width:50px;height:50px;top:50%;transform:translateY(-50%);background:var(--green-600);border-radius:50%;">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <script>
+        document.querySelectorAll('#testimonialCarousel .carousel-control-prev, #testimonialCarousel .carousel-control-next').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var carousel = bootstrap.Carousel.getInstance(document.getElementById('testimonialCarousel'));
+            if (carousel) carousel.pause();
+          });
+        });
+      </script>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ═══ -->
+  <section class="py-5 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100 h-100">
+      <img src="assets/images/soraa.png" alt="" class="w-100 h-100" style="object-fit:cover;filter:brightness(0.2);">
+    </div>
+    <div class="container position-relative" style="z-index:1;">
+    <div class="container">
+      <div class="text-center mb-5 fade-up">
+        <span class="hero-badge">Got Questions?</span>
+        <h2 class="section-heading mt-3 text-white">Common Recycling Questions</h2>
+      </div>
+      <div class="row justify-content-center fade-up">
+        <div class="col-lg-8">
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item border-0 mb-3 rounded-4 shadow-sm overflow-hidden">
+              <h3 class="accordion-header">
+                <button class="accordion-button bg-white fw-bold collapsed rounded-4" style="font-family:var(--font-display);box-shadow:none;" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                  What materials do you accept for recycling?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body bg-white text-secondary-emphasis">
+                  We accept all industrial-grade plastics (HDPE, LDPE, PP), aluminum, corrugated cardboard, electronics components, and organic waste. Each material is sorted with 99.7% purity using our AI-powered optical sorters.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item border-0 mb-3 rounded-4 shadow-sm overflow-hidden">
+              <h3 class="accordion-header">
+                <button class="accordion-button bg-white fw-bold collapsed rounded-4" style="font-family:var(--font-display);box-shadow:none;" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                  How fast is a pickup request fulfilled?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body bg-white text-secondary-emphasis">
+                  Standard pickup is within 24 hours. For enterprise partners in high-density areas, we offer 4-hour "Rapid-Response" windows for high-volume clear-outs.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item border-0 rounded-4 shadow-sm overflow-hidden">
+              <h3 class="accordion-header">
+                <button class="accordion-button bg-white fw-bold collapsed rounded-4" style="font-family:var(--font-display);box-shadow:none;" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                  How do Eco-Tokens work?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body bg-white text-secondary-emphasis">
+                  Every kilogram of verified recyclable material earns Eco-Tokens based on its "circularity value." Tokens can be traded for reduced logistics costs, equipment upgrades, or donated to community recycling programs.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA (glass effect from ref) ═══ -->
+  <section class="py-5 fade-up position-relative overflow-hidden">
+    <div class="container">
+      <div class="mx-auto text-center position-relative" style="max-width:800px;background:rgba(255,255,255,0.75);backdrop-filter:blur(16px);border-radius:40px;padding:4rem 2rem;border:1px solid rgba(58,158,62,0.35);box-shadow:4px 4px 0 0 rgba(28,27,27,0.06);">
+        <span class="material-symbols-outlined fs-1 mb-3 d-block" style="color:var(--green-600);">delete_sweep</span>
+        <h2 class="section-heading mb-3">Ready to Zero Out Your Waste?</h2>
+        <p class="mb-4 mx-auto text-secondary-emphasis" style="max-width:500px;">Join 50,000+ households and 1,200 businesses already recycling with Bin2Earn. First pickup is on us.</p>
+        <a href="auth/sign-up.html" class="btn-primary-green rounded-pill fw-bold px-5 py-3 neo-shadow fs-5 border-0 text-decoration-none">
+          <span class="material-symbols-outlined fs-5 me-1" style="vertical-align:middle;">calendar_month</span>
+          Schedule Your Free Pickup
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Footer ═══ -->
+  <footer style="background:#3a9e3e;color:#f3f4f6;padding:2.5rem 0 1.5rem;">
+    <div class="container">
+      <div class="row g-5 text-center text-md-start">
+        <div class="col-md-6 col-lg-3">
+          <h6 class="fw-bold text-uppercase mb-3" style="font-size:1rem;letter-spacing:0.08em;color:#E8B11A;"><img src="assets/images/logo2.png" alt="" style="height:32px;width:auto;vertical-align:middle;margin-right:8px;">Bin2Earn</h6>
+          <p style="color:rgba(255,255,255,0.88);font-size:0.95rem;line-height:1.8;">Bin2Earn is an expert-led recycling and environmental consultancy specializing in global waste management, circular economy solutions, and verifiable environmental impact projects worldwide.</p>
+        </div>
+        <div class="col-md-6 col-lg-2">
+          <h6 class="fw-bold text-uppercase mb-3" style="font-size:1rem;letter-spacing:0.08em;color:#E8B11A;">Quick Links</h6>
+          <ul class="list-unstyled" style="line-height:2.4;">
+            <li><a href="index.html" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">Home</a></li>
+            <li><a href="about.html" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">About</a></li>
+            <li><a href="#" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">Services</a></li>
+            <li><a href="#" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">Rewards</a></li>
+            <li><a href="contact.html" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.88)'">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h6 class="fw-bold text-uppercase mb-3" style="font-size:1rem;letter-spacing:0.08em;color:#E8B11A;">Contact</h6>
+          <ul class="list-unstyled" style="line-height:2.4;">
+            <li style="color:rgba(255,255,255,0.88);font-size:0.95rem;">420 Recycle Way, Portland, OR 97201</li>
+            <li><a href="mailto:info@bin2earn.com" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">info@bin2earn.com</a></li>
+            <li><a href="tel:+18004733626" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">+1 (800) 473-3626</a></li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <h6 class="fw-bold text-uppercase mb-3" style="font-size:1rem;letter-spacing:0.08em;color:#E8B11A;">Newsletter</h6>
+          <p style="color:rgba(255,255,255,0.88);font-size:0.95rem;">Get our latest insights in your inbox.</p>
+          <form class="d-flex flex-column gap-2 mt-3">
+            <input type="text" class="form-control border-0" placeholder="Full Name" style="background:#fff;color:#333;border-radius:8px;padding:0.7rem 1rem;font-size:0.95rem;" aria-label="Full Name">
+            <input type="email" class="form-control border-0" placeholder="Email" style="background:#fff;color:#333;border-radius:8px;padding:0.7rem 1rem;font-size:0.95rem;" aria-label="Email">
+            <button type="submit" class="btn w-100 fw-bold py-2 border-0 d-flex align-items-center justify-content-center gap-2" style="background:#09710D;color:#fff;border-radius:8px;font-size:0.95rem;transition:background 0.2s;" onmouseenter="this.style.background='#3a9e3e'" onmouseleave="this.style.background='#09710D'"><span class="material-symbols-outlined fs-5">mail</span>Subscribe</button>
+          </form>
+          <div class="d-flex gap-3 mt-4 justify-content-center justify-content-md-start">
+            <a href="#" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:1.3rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.5)'"><span class="material-symbols-outlined fs-5">share</span></a>
+            <a href="#" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:1.3rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.5)'"><span class="material-symbols-outlined fs-5">smart_display</span></a>
+            <a href="#" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:1.3rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.5)'"><span class="material-symbols-outlined fs-5">alternate_email</span></a>
+            <a href="#" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:1.3rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.5)'"><span class="material-symbols-outlined fs-5">camera_alt</span></a>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4" style="border-color:rgba(255,255,255,0.1);">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center">
+        <small style="color:rgba(255,255,255,0.6);font-size:0.9rem;">2026 Bin2Earn. All Rights Reserved.</small>
+        <div class="d-flex gap-3">
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.4)'">Privacy Policy</a>
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.4)'">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/navbar.js"></script>
+  <script src="assets/js/auth-ui.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

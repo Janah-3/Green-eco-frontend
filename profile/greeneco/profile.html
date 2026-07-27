@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bin2Earn — Profile</title>
+  <link rel="icon" type="image/png" href="../../assets/images/logo2.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+  </nav>
+
+  <!-- ═══ Profile Content ═══ -->
+  <div class="dashboard-container">
+
+    <main class="main-content">
+      <header class="page-header">
+        <h1>Your Profile</h1>
+        <p>Manage your personal details and environmental footprint within the Bin2Earn ecosystem.</p>
+      </header>
+
+      <div class="grid-layout">
+
+        <div class="left-column">
+
+          <div class="card profile-card">
+            <div class="profile-header">
+              <div class="avatar-container">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200" alt="" id="avatar-img" class="avatar-img auth-user-img">
+                <button type="button" class="edit-avatar-btn" id="upload-btn">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <input type="file" id="avatar-input" accept="image/*" class="hidden" aria-label="Avatar input">
+              </div>
+              <div class="user-info flex-grow-1">
+                <div class="d-flex align-items-center justify-content-between">
+                  <h2 id="display-name" class="auth-user-name">User</h2>
+                  <button type="button" id="editProfileBtn" class="btn btn-primary" style="background:#09710D;border-radius:9999px;padding:8px 24px;"><i class="fa-solid fa-pen-to-square me-2"></i>Edit Profile</button>
+                </div>
+              </div>
+            </div>
+
+            <form id="profile-form" class="form-grid">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="fullname-input" class="auth-user-name-input" value="" required disabled aria-label="Fullname input">
+              </div>
+
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="email-input" class="auth-user-email-input" value="" required disabled aria-label="Email input">
+              </div>
+
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" id="phone-input" value="" required disabled aria-label="Phone input">
+              </div>
+
+              <div class="form-actions" style="display:none;justify-content:flex-end;margin-top:20px;" id="saveActions">
+                <button type="submit" class="btn btn-primary" style="background:#09710D;border-radius:9999px;padding:10px 32px;"><i class="fa-solid fa-floppy-disk me-2"></i>Save Profile Changes</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card address-card">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon-box green-icon"><i class="fa-solid fa-location-dot"></i></span>
+                <h3>Primary Address</h3>
+              </div>
+              <button type="button" id="edit-address-btn" class="action-btn">Edit</button>
+            </div>
+
+            <div id="address-list">
+              <div class="address-box">
+                <div class="address-box-top">
+                  <span class="default-badge">Default Home</span>
+                  <i class="fa-solid fa-ellipsis-vertical"></i>
+                </div>
+
+                <div id="address-display">
+                  <p id="line1">742 Evergreen Terrace</p>
+                  <p id="line2">Eco-Village, Oregon 97401</p>
+                  <p id="line3">United States</p>
+                </div>
+
+                <form id="address-form" class="address-form hidden">
+                  <input type="text" id="street-input" value="742 Evergreen Terrace" required aria-label="Street input">
+                  <input type="text" id="city-input" value="Eco-Village, Oregon 97401" required aria-label="City input">
+                  <input type="text" id="country-input" value="United States" required aria-label="Country input">
+                  <button type="submit" class="btn btn-secondary">Save Address</button>
+                </form>
+              </div>
+            </div>
+
+            <button type="button" id="add-address-btn" class="add-address-btn">
+              <i class="fa-solid fa-plus"></i> Add New Address
+            </button>
+
+            <form id="new-address-form" class="address-form hidden" style="margin-top:12px;">
+              <input type="text" id="new-street" placeholder="Street Address" required aria-label="Street Address">
+              <input type="text" id="new-city" placeholder="City, State Zip" required aria-label="City, State Zip">
+              <input type="text" id="new-country" placeholder="Country" required aria-label="Country">
+              <button type="submit" class="btn btn-primary" style="width:100%;background:#09710D;">Save New Address</button>
+            </form>
+          </div>
+
+          <div class="card security-card">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="icon-box red-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                <h3>Security</h3>
+              </div>
+              <button type="button" id="open-password-modal" class="action-btn">Update</button>
+            </div>
+            <div class="card-body">
+              <div class="info-row">
+                <div>
+                  <strong>Password</strong>
+                  <p class="sub-text" id="password-last-changed">Last changed 4 months ago</p>
+                </div>
+                <span class="password-dots">••••••••••••</span>
+              </div>
+              <div class="info-row">
+                <div>
+                  <strong>Two-Factor Authentication</strong>
+                  <p class="sub-text">Secured via Mobile App</p>
+                </div>
+                <span class="status-tag">Enabled</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ═══ Footer ═══ -->
+  <footer style="background:#3a9e3e;color:#f3f4f6;padding:2.5rem 0 1.5rem;">
+    <div class="container">
+      <div class="row g-5 text-center text-md-start">
+        <div class="col-md-6 col-lg-3">
+          <h6 class="fw-bold text-uppercase mb-3" style="font-size:1rem;letter-spacing:0.08em;color:#E8B11A;"><img src="../../assets/images/logo2.png" alt="" style="height:32px;width:auto;vertical-align:middle;margin-right:8px;">Bin2Earn</h6>
+          <p style="color:rgba(255,255,255,0.88);font-size:0.95rem;line-height:1.8;">Bin2Earn is an expert-led recycling and environmental consultancy specializing in global waste management, circular economy solutions, and verifiable environmental impact projects worldwide.</p>
+        </div>
+        <div class="col-md-6 col-lg-2">
+          <h6 class="fw-bold text-uppercase mb-3" style="font-size:1rem;letter-spacing:0.08em;color:#E8B11A;">Quick Links</h6>
+          <ul class="list-unstyled" style="line-height:2.4;">
+            <li><a href="../../index.html" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">Home</a></li>
+            <li><a href="../../about.html" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">About</a></li>
+            <li><a href="#" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">Services</a></li>
+            <li><a href="#" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">Rewards</a></li>
+            <li><a href="../../contact.html" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.88)'">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h6 class="fw-bold text-uppercase mb-3" style="font-size:1rem;letter-spacing:0.08em;color:#E8B11A;">Contact</h6>
+          <ul class="list-unstyled" style="line-height:2.4;">
+            <li style="color:rgba(255,255,255,0.88);font-size:0.95rem;">420 Recycle Way, Portland, OR 97201</li>
+            <li><a href="mailto:info@bin2earn.com" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">info@bin2earn.com</a></li>
+            <li><a href="tel:+18004733626" style="color:rgba(255,255,255,0.88);text-decoration:none;font-size:0.95rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.65)'">+1 (800) 473-3626</a></li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <h6 class="fw-bold text-uppercase mb-3" style="font-size:1rem;letter-spacing:0.08em;color:#E8B11A;">Newsletter</h6>
+          <p style="color:rgba(255,255,255,0.88);font-size:0.95rem;">Get our latest insights in your inbox.</p>
+          <form class="d-flex flex-column gap-2 mt-3">
+            <input type="text" class="form-control border-0" placeholder="Full Name" style="background:#fff;color:#333;border-radius:8px;padding:0.7rem 1rem;font-size:0.95rem;" aria-label="Full Name">
+            <input type="email" class="form-control border-0" placeholder="Email" style="background:#fff;color:#333;border-radius:8px;padding:0.7rem 1rem;font-size:0.95rem;" aria-label="Email">
+            <button type="submit" class="btn w-100 fw-bold py-2 border-0 d-flex align-items-center justify-content-center gap-2" style="background:#09710D;color:#fff;border-radius:8px;font-size:0.95rem;transition:background 0.2s;" onmouseenter="this.style.background='#3a9e3e'" onmouseleave="this.style.background='#09710D'"><span class="material-symbols-outlined fs-5">mail</span>Subscribe</button>
+          </form>
+          <div class="d-flex gap-3 mt-4 justify-content-center justify-content-md-start">
+            <a href="#" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:1.3rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.5)'"><span class="material-symbols-outlined fs-5">share</span></a>
+            <a href="#" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:1.3rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.5)'"><span class="material-symbols-outlined fs-5">smart_display</span></a>
+            <a href="#" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:1.3rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.5)'"><span class="material-symbols-outlined fs-5">alternate_email</span></a>
+            <a href="#" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:1.3rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.5)'"><span class="material-symbols-outlined fs-5">camera_alt</span></a>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4" style="border-color:rgba(255,255,255,0.1);">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center">
+        <small style="color:rgba(255,255,255,0.6);font-size:0.9rem;">2026 Bin2Earn. All Rights Reserved.</small>
+        <div class="d-flex gap-3">
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.4)'">Privacy Policy</a>
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9rem;transition:0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.4)'">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ Password Modal ═══ -->
+  <div id="password-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Change Password</h3>
+        <button id="close-password-modal" class="close-btn">&times;</button>
+      </div>
+      <form id="password-form">
+        <div class="form-group mb-12">
+          <label>Current Password</label>
+          <input type="password" id="current-pass" placeholder="••••••••••••" required aria-label="Current password">
+        </div>
+        <div class="form-group mb-12">
+          <label>New Password</label>
+          <input type="password" id="new-pass" placeholder="Enter new password" required aria-label="Enter new password">
+        </div>
+        <div class="form-group mb-12">
+          <label>Confirm New Password</label>
+          <input type="password" id="confirm-pass" placeholder="Confirm new password" required aria-label="Confirm new password">
+        </div>
+        <button type="submit" class="btn btn-primary w-100" style="background:#09710D;">Update Password</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/navbar.js"></script>
+  <script src="../../assets/js/auth-ui.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

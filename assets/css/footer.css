@@ -1,0 +1,11 @@
+/* ══════════════════════════════════════════
+   FOOTER — GreenEco / Bin2Earn
+   ══════════════════════════════════════════ */
+
+footer a {
+  transition: color 0.2s ease !important;
+}
+
+footer ul li {
+  margin-bottom: 2px;
+}

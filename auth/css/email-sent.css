@@ -1,0 +1,232 @@
+/* ============================================================
+   EMAIL SENT — tree background + success card
+   ============================================================ */
+
+/* Tree/nature background image — full page */
+.es-page {
+  position: relative;
+}
+
+.es-trees-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url('https://images.unsplash.com/photo-1511497584788-876760111969?w=1200&q=80');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.15;
+  box-shadow: inset 0 0 120px rgba(0,0,0,0.50);
+}
+
+/* White dots on left panel only */
+.es-page .left-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.10) 1px, transparent 0);
+  background-size: 36px 36px;
+}
+
+/* Info card (like forgot-password recovery card) */
+.es-info-card {
+  background: rgba(169, 196, 75, 0.10);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: var(--radius-md, 12px);
+  padding: 24px;
+  margin-bottom: 14px;
+  transition: all 0.3s ease;
+}
+
+.es-info-card:hover {
+  background: rgba(169, 196, 75, 0.14);
+  border-color: rgba(255,255,255,0.18);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+}
+
+.es-info-icon {
+  font-size: 36px;
+  color: var(--clr-tertiary-fixed, #A9C44B);
+  display: block;
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
+}
+
+.es-info-card:hover .es-info-icon {
+  transform: scale(1.05);
+}
+
+.es-info-title {
+  font-family: var(--ff-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--clr-white);
+  margin: 0 0 6px;
+}
+
+.es-info-text {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Image card */
+.es-img-card {
+  border-radius: var(--radius-md, 12px);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.20);
+  transition: all 0.3s ease;
+}
+
+.es-img-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.30);
+}
+
+.es-img-card-img {
+  height: 170px;
+  background-size: cover;
+  background-position: center;
+  background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80');
+  transition: transform 0.4s ease;
+}
+
+.es-img-card:hover .es-img-card-img {
+  transform: scale(1.04);
+}
+
+/* Raise left content up + bigger */
+.es-page .left-panel {
+  padding-top: 24px;
+}
+
+.es-page .left-content {
+  max-width: 520px;
+}
+
+.es-page .brand-name {
+  font-size: 2rem;
+  color: #ffffff;
+}
+
+.es-page .brand-leaf {
+  width: 46px;
+  height: 46px;
+  color: #A9C44B;
+}
+
+.es-page .hero-title {
+  font-size: 3.2rem;
+  color: #ffffff;
+}
+
+/* ============================================================
+   RIGHT PANEL
+   ============================================================ */
+.es-icon-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.es-icon {
+  font-size: 64px !important;
+  color: var(--clr-forest-900, #09710D);
+  background: rgba(9,113,13,0.08);
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 48;
+}
+
+.es-title {
+  font-family: var(--ff-heading, 'Manrope', sans-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--clr-on-surface, #191c1e);
+  margin: 0 0 12px;
+}
+
+.es-desc {
+  font-size: 0.95rem;
+  color: var(--clr-secondary, #565e74);
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+
+.es-desc strong {
+  color: var(--clr-forest-900, #09710D);
+}
+
+.es-hint {
+  font-size: 0.85rem;
+  color: var(--clr-outline, #707974);
+  line-height: 1.5;
+  margin: 0 0 28px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 991.98px) {
+  .es-img-card-img {
+    height: 140px;
+  }
+
+  .es-icon {
+    width: 72px;
+    height: 72px;
+    font-size: 52px !important;
+  }
+
+  .es-title {
+    font-size: 1.5rem;
+  }
+
+  .es-info-card {
+    padding: 20px;
+  }
+
+  .es-desc {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .es-img-card-img {
+    height: 120px;
+  }
+
+  .es-icon {
+    width: 64px;
+    height: 64px;
+    font-size: 44px !important;
+  }
+
+  .es-title {
+    font-size: 1.35rem;
+  }
+
+  .es-info-card {
+    padding: 16px;
+  }
+
+  .es-desc {
+    font-size: 0.85rem;
+  }
+
+  .es-hint {
+    font-size: 0.8rem;
+  }
+}
+
